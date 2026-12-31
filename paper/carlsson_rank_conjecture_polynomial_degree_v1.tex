@@ -1,0 +1,818 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Carlsson's (1986) Rank Conjecture Holds in Polynomial-Degree Bounded-Norm Cases},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Polynomial-degree bounded-norm cases of Carlsson's conjecture]{Carlsson's (1986) Rank Conjecture Holds in Polynomial-Degree Bounded-Norm Cases}
+\author{Dave Goel}
+\subjclass[2020]{Primary 55M35, 57S17; Secondary 14C15, 13D02}
+\keywords{Carlsson rank conjecture, elementary abelian p-groups, Borel spectral sequence, Chern polynomials, Porteous formula, Chow rings, jump loci, cyclic norm ranks}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25835152}{December 31, 2026, 13:50 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/VJLFQ.FXGFL}{mathpreprints.org/VJLFQ.FXGFL}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Let $p$ be an odd prime, let $h\ge 4$, and let $E=(\mathbb Z/p)^h$ with basis $g_1,\ldots,g_h$ act freely on a connected nonempty finite $E$-CW complex $X$ with ordinary cohomology $M=H^*(X;k)$ over $k=\overline{\mathbb F}_p$. Carlsson's (1986) rank conjecture predicts that $\dim_k M\ge 2^h$. Under ordinary cohomological Borel vanishing $d_2=\cdots=d_n=0$ for an odd integer $n>0$, let $U=(M^n)^E$, let $P_y(u)$ be the projected transgression polynomial of degree $D_n=p d_0$ ($d_0=(n+1)/2$), let $r=\operatorname{ht}(P_y:y\in U)$, let $\mathcal Z=\{y\in U:H(M,m_y)\ne 0\}$, and let $b_j=\max_{u\in k^h}\operatorname{rank}((\sum_{i=1}^h u_i(g_i-1))^{p-1}|_{M^j})$. Prior work settled Carlsson's rank bound for arbitrary fixed cyclic norm bounds $b_j\le B$ only above an exponential-in-$B$ degree threshold $n>2\max_{1\le k\le B}\binom{B}{k}p^{k-1}$ ($p\nmid d_0$), while uniform-in-$p$ width-$4n$ bounds required $n\ge 2b+1$ and width-$5n$ bounds were known only for $b\le 2$.
+
+We introduce three new geometric mechanisms on the cyclic-restriction complement $\Omega_0=\mathbb P(V)_K\setminus\{P_y|_V=0\}$:
+(1) a Frobenius-transported $p$-th power nilpotency theorem yielding $\mathrm{CH}^k(\mathbb P(V)_K)/p\xrightarrow{\sim}\mathrm{CH}^k(\Omega_0)/p$ for every $1\le k<r-c-s$ and every odd $n\ge 1$ (including $p\mid d_0$), paired with a homogeneous $\mathbb F_q[X,Y]$ Chern-polynomial obstruction in truncated cyclic Chow rings that forces $\delta=a_1+a_2-\beta=0$ on constant-rank cyclic resolutions above the height threshold and, together with higher-codimension Chern-class matching, upgrades two-degree homology divisibility from $d_0\mid a(m+1)/2$ to $\operatorname{rad}(d_0)\mid(m+1)/2$ and $d_0\mid((m+1)/2)^a$ (eliminating adjacent two-degree homology above the height threshold for all odd $n\ge 3$ with $p\nmid d_0$, arbitrary $a,b_j$);
+(2) the strict Eagon--Northcott jump $a_1\le b_{d+n}-c\le B-c$ for components of codimension $2\le c<r$ at linear $n\ge 2B-1$ ($p\nmid d_0$), together with a canonical global jump-locus bundle morphism $\Phi:\mathcal O_{\Omega_2}^{\oplus a_2}\to\mathcal O_{\Omega_2}(p)^{\oplus a_1}$ of fibrewise rank $a_1+a_2-\beta_{d+n}(u)$ yielding a universal $p$-independent Porteous bound forcing $a_1+a_2=\beta_{\max}\le B$ and a localized top-Chern pushforward obstruction on the preimage of the maximal-rank jump locus $J_0=\{\Phi=0\}$;
+and (3) an inductive two-block degree-propagation argument in $\mathrm{CH}^2/D_n$ requiring no $p\nmid d_0$ hypothesis.
+
+As applications, we remove $n\ge 2b+1$ completely from the width-$4n$ theorem ($r\le b^2+2b$ for $b\ge 1$, $r\le 3$ for $b=0$, at all odd $n\ge 3$ with $p\nmid d_0$), prove the impossibility of three-consecutive-degree homology above the quadratic height threshold and establish the arbitrary-$b$ uniform-in-$p$ width-$5n$ bound $r\le 6\lfloor b^2/4\rfloor+2b+4$ ($b\ge 1$, $r\le 4$ for $b=0$) whenever $\dim X<5n$ ($n\ge 3$ odd, $p\nmid d_0$), prove a hierarchical codimension-deficit elimination theorem that eliminates every component of $\mathcal Z$ of codimension $B-m\le c<r$ ($0\le m\le B-2$) at polynomial-in-$p$ degree $n=O_B(p^m)$ ($p\nmid d_0$)---settling Carlsson's rank bound $\dim_k M\ge 2^h$ whenever $\operatorname{codim}_U\mathcal Z\ge B-m$ and $r\ge\max(R_{\mathrm{hier}}(B,m),h-3)$ at degree $n=O_B(p^m)$ (in particular at linear-in-$p$ degree $n\ge B(B-1)p+1$ when $\operatorname{codim}_U\mathcal Z\ge B-1$, $B\ge 3$, with height $r\ge\max(3B+2+2\lfloor B^2/4\rfloor,h-3)$)---and for $b_j\le 2$ and any $L\ge 1$ with $d_0>2L+2$ dividing none of the integers in $\{\ell(\ell p+1),(\ell+1)(\ell p+1),(\ell+1)^2p:1\le\ell\le L\}$ (without requiring $p\nmid d_0$), we prove that every space with $U$-connected segments of length $\le 4L+4$ (in particular $\dim X<(4L+4)n$) satisfies $r\le 4L+3$ (giving $r\le 7$ for width-$8n$ at $n\ge 9$ with $d_0\nmid 2(p+1),4p$) and, whenever $r\ge\max(8,h-3)$, Carlsson's rank bound $\dim_k M\ge 2^h$. The unrestricted odd-prime topological Carlsson conjecture remains open.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/VJLFQ.FXGFL}{mathpreprints.org/VJLFQ.FXGFL} and \href{https://github.com/david44hello/paper_carlsson_rank_conjecture_polynomial_degree/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-31, 13:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25835152}{doi:10.5281/zenodo.25835152} (latest \href{https://doi.org/10.5281/zenodo.25835151}{25835151}) \textperiodcentered{} \href{https://github.com/david44hello/paper_carlsson_rank_conjecture_polynomial_degree/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_carlsson_rank_conjecture_polynomial_degree/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Let $p$ be an odd prime, let $h\ge 4$, and let $E=(\mathbb Z/p)^h$ with basis $g_1,\ldots,g_h$ act freely on a connected nonempty finite $E$-CW complex $X$ with ordinary cohomology $M=H^*(X;k)$ over $k=\overline{\mathbb F}_p$. Carlsson's (1986) rank conjecture \cite[Conjecture~I.3]{Car} (compare Halperin's toral rank conjecture \cite{Hal}) asks whether $\dim_k M\ge 2^h$ without assuming Poincar\'e duality, triviality of the $E$-action, or any dimension bound. At $p=2$, the bound was proved by VandeBogert \cite{VB}; at every odd prime $p$, the purely algebraic analogue fails in all ranks $h\ge 8$ by Iyengar--Walker \cite{IW}, whose counterexamples R\"uping--Stephan \cite{RS} showed are nonrealizable as cochain complexes of free $E$-spaces (compare Peng--Wu \cite{PW4,PW5} in ranks four and five).
+
+Under ordinary cohomological Borel vanishing $d_2=\cdots=d_n=0$ for an odd integer $n>0$, our companion paper \cite{Goel26BoundedNorms} (building on \cite{Goel26OddP,Goel26ABI}) established global derived perfectness of the universal multiplication complex $(M,m_z)$ after restriction to cyclic subalgebras where the projected transgression polynomial $P_y(u)$ of degree $D_n=p d_0$ ($d_0=(n+1)/2$) is invertible, proved universal mod-$D_n$ Chow-ring isomorphisms $\mathrm{CH}^k(\mathbb P(V)_K)/D_n\xrightarrow{\sim}\mathrm{CH}^k(\Omega_0)/D_n$ unconditionally at $k=2$ via Grothendieck parafactoriality and in every codimension $k\ge 1$ when $p\nmid d_0$ via high-codimension smoothness and $\ell$-adic Weak Lefschetz, and settled Carlsson's rank bound $\dim_k M\ge 2^h$ for every fixed cyclic norm bound $b_j\le B$:
+\begin{itemize}[leftmargin=1.5em]
+\item for $B=1$ at all odd $n\ge 1$ with $r\ge\max(3,h-3)$;
+\item for $B=2$ at all odd $n\ge 2p+1$ with $r\ge\max(7,h-3)$;
+\item for every $B\ge 3$ at odd $n>M(B,p):=2\max_{1\le k\le B}\binom{B}{k}p^{k-1}$ with $p\nmid d_0$ and $r\ge\max(B+7+2\lfloor(B-2)^2/4\rfloor,h-3)$.
+\end{itemize}
+In \cite{Goel26BoundedNorms}, linear-in-$B$ elimination ($n\ge 2B-1$) was achieved only for the top codimension $c=B$, uniform-in-$p$ width-$4n$ bounds required the degree condition $n\ge 2b+1$, and uniform-in-$p$ width-$5n$ bounds were proved only for $b\le 2$.
+
+The present paper removes these bottlenecks by developing four new algebraic-geometric obstructions on the cyclic-restriction complement $\Omega_0=\mathbb P(V)_K\setminus\{P_y|_V=0\}$:
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{Frobenius-transported $p$-th power nilpotency and homogeneous $\mathbb F_q[X,Y]$ Chern-polynomial obstructions (Sections~\ref{sec:modp}--\ref{sec:fqxy}).}
+By applying iterated Frobenius-transported derivations $D^M$ to $(Q_y|_V)^M$, Theorem~\ref{nilp:modp} gives a short self-contained proof that $\mathrm{CH}^k(\mathbb P(V)_K)/p\xrightarrow{\sim}\mathrm{CH}^k(\Omega_0)/p$ for all $1\le k<r-c-s$ and every odd $n\ge 1$ (even when $p\mid d_0$). Theorem~\ref{fqxy:chern} introduces a homogeneous Chern-polynomial factorization obstruction in the UFD $\mathbb F_q[X,Y]$ for vector bundles on any smooth scheme with truncated cyclic Chow ring $\mathrm{CH}^j(\Omega)\cong(\mathbb Z/D\mathbb Z)H^j$. Applied to constant-rank cyclic resolutions above the height threshold, this forces $\delta=a_1+a_2-\beta=0$ for all odd $n\ge 3$ with $p\nmid d_0$ (Theorem~\ref{delta:zero}), while higher-codimension Chern-class matching upgrades two-degree homology divisibility from $d_0\mid a(m+1)/2$ to $\operatorname{rad}(d_0)\mid(m+1)/2$ and $d_0\mid((m+1)/2)^a$ (Corollary~\ref{two:deg:sharp}), killing adjacent two-degree homology ($m=1$) above the height threshold for all odd $n\ge 3$ with $p\nmid d_0$ and arbitrary $a,b_j$.
+
+\item \textbf{Width-$4n$ without $n\ge 2b+1$, impossibility of three-consecutive-degree homology, and arbitrary-$b$ width-$5n$ (Section~\ref{sec:width5}).}
+Corollary~\ref{two:deg:sharp} immediately removes $n\ge 2b+1$ from the width-$4n$ theorem of \cite[Theorem~12.2]{Goel26BoundedNorms}: for every odd $n\ge 3$ with $p\nmid d_0$ and every $b\ge 1$, no nonzero length-$\le 4$ $U$-connected segment with $\max_j b_j\le b$ exists when $r>b^2+2b$ (Theorem~\ref{width4:alln}). Combining automatic constancy of the middle cyclic rank $\beta_2$ on three-term complexes with Theorem~\ref{delta:zero} proves the impossibility of three-consecutive-degree homology above the quadratic height threshold $r-c\ge 6\lfloor b_{\mathrm{loc}}^2/4\rfloor+2b_{\mathrm{loc}}+1$ for all odd $p\ge 3$, all odd $n\ge 3$ with $p\nmid d_0$, and arbitrary $b$ (Theorem~\ref{three:deg}), yielding the uniform-in-$p$ arbitrary-$b$ width-$5n$ bound $r\le 6\lfloor b^2/4\rfloor+2b+4$ whenever $\dim X<5n$ (Corollary~\ref{width5:arbb}), along with sparse two-block annihilation and four-degree homology obstructions (Proposition~\ref{sparse:four}).
+
+\item \textbf{Canonical jump-locus morphism $\Phi$, strict Eagon--Northcott jump, $p$-independent Porteous bounds, and hierarchical polynomial-in-$p$ Carlsson rank theorems (Sections~\ref{sec:jump}--\ref{sec:hier}).}
+Without assuming constant cyclic rank $\beta_{d+n}(u)$, Proposition~\ref{jump:phi} constructs a canonical global morphism of vector bundles $\Phi:H^{d+n}(\mathcal P)|_{\Omega_2}\cong\mathcal O_{\Omega_2}^{\oplus a_2}\to\mathcal L_1/t\mathcal L_1\cong\mathcal O_{\Omega_2}(p)^{\oplus a_1}$ of fibrewise rank $a_1+a_2-\beta_{d+n}(u)$. Combining Theorem~\ref{delta:zero} with the transversal slice bound of \cite[Lemma~11.1]{Goel26BoundedNorms} yields the strict Eagon--Northcott jump $a_1\le t_{V_2}-c\le b_{d+n}-c\le B-c$ for all components of codimension $2\le c<r$ at linear $n\ge 2B-1$ ($p\nmid d_0$, Theorem~\ref{strict:en}). Evaluating the Porteous determinant of $\Phi$ by a five-line Pascal--Vandermonde identity (Lemma~\ref{porteous:det}) proves the $p$-independent bound $d_0\mid C(a_1,a_2-k_0+1,a_1-k_0+1)$ whenever $k_0=a_1+a_2-\beta_{\max}\ge 1$, forcing $a_1+a_2=\beta_{\max}\le B$ above an explicit degree threshold depending only on $B$ and independent of $p$ (Theorem~\ref{porteous:sum}). On the reduced preimage $(J_{0,Y})_{\mathrm{red}}$ of the maximal-rank jump locus $J_0=\{\Phi=0\}$ in the graph closure $Y$ of the norm-image map, capping Fulton's localized top Chern class $\mathbb Z(f^*\Phi)$ with the vanishing Chern class $c_k(\mathcal R)=0$ ($k=t_{V_2}-(a_1+a_2)+1$) gives the unified divisibility $D_n\mid p^{a_1a_2}M_{a_1,k}$ (Theorem~\ref{j0:chern}). Together, these settle our Hierarchical Codimension-Deficit Elimination and Carlsson Rank Theorem (Theorem~\ref{hier:elim}): for every $B\ge 2$ and every codimension deficit $0\le m\le B-2$, assuming $p\nmid d_0$ and $r\ge R_{\mathrm{hier}}(B,m)$, every component of $\mathcal Z$ of codimension $B-m\le c<r$ is eliminated at polynomial-in-$p$ degree $n=O_B(p^m)$---saving a factor of $p^{B-1-m}$ over \cite[Theorem~18.1]{Goel26BoundedNorms}---and in particular codimension $B-1\le c<r$ ($B\ge 3$) is eliminated at linear-in-$p$ degree $n\ge B(B-1)p+1$ ($p\nmid d_0$) with height $r\ge 3B+2+2\lfloor B^2/4\rfloor$ (only $+1$ above the top-codimension threshold of \cite[Theorem~20.1]{Goel26BoundedNorms}).
+
+\item \textbf{Unconditional two-block width-$(4L+4)n$ propagation without $p\nmid d_0$ (Section~\ref{sec:twoblock}).}
+Using only the unconditional codimension-two Chow ring $\mathrm{CH}^2/D_n$ of \cite[Theorem~9.1(b)]{Goel26BoundedNorms} (requiring no $p\nmid d_0$ hypothesis), Theorem~\ref{twoblock:prop} propagates $\beta_{d+jn}\equiv 1$ and $H^{d+jn}=0$ inductively from both ends of a residue class for $b_j\le 2$, $r\ge 8$, forcing $D-d\ge(4L+4)n$ whenever $d_0>2L+2$ divides none of the integers in $\{\ell(\ell p+1),(\ell+1)(\ell p+1),(\ell+1)^2p:1\le\ell\le L\}$. Consequently, whenever every $U$-connected segment has length $\le 4L+4$ (in particular whenever $\dim X<(4L+4)n$), one has $r\le 4L+3$ (giving $r\le 7$ for width-$8n$ at $n\ge 9$ with $d_0\nmid 2(p+1),4p$) and, whenever $r\ge\max(8,h-3)$, $\operatorname{codim}_U\mathcal Z\ge r$ and Carlsson's rank bound $\dim_k M\ge 2^h$ hold far below $2p+1$.
+\end{enumerate}
+
+The unrestricted odd-prime topological Carlsson conjecture remains open.
+
+\paragraph{Standing notation.}
+Throughout, $p$ is an odd prime, $h\ge 4$, $E=(\mathbb Z/p)^h$ with basis $g_1,\ldots,g_h$, $k=\overline{\mathbb F}_p$, $X$ is a connected nonempty finite free $E$-CW complex, and $M=H^*(X;k)$. Write $I\subset kE$ for the augmentation ideal, $X(u)=\sum_{i=1}^h u_i(g_i-1)\in I$ for $u=(u_1,\ldots,u_h)\in k^h$, and $b_j=\max_{u\in k^h}\operatorname{rank}_k(X(u)^{p-1}|_{M^j})$, $b=\max_j b_j$. Fix an odd integer $n>0$ with ordinary cohomological Borel vanishing $d_2=\cdots=d_n=0$, set $d_0=(n+1)/2$, $D_n=p d_0$, $U=(M^n)^E$, and let $m_y:M^*\to M^{*+n}$ denote left cup multiplication by $y\in U$. Let $P_y(u)=\pi(d_{n+1}y)(u_1^p,\ldots,u_h^p)$ be the projected transgression polynomial of degree $D_n$, $r=\operatorname{ht}(P_y:y\in U)$, and $\mathcal Z=\{y\in U:H(M,m_y)\ne 0\}\subseteq U$.
+
+For any reduced irreducible closed subvariety $Z\subseteq U$ of codimension $c$ with function field $K=k(Z)$, generic point $y\in Z(K)$, and any $K$-linear subspace $V\subseteq K^h$ of codimension $s$ with coordinates $\xi=(\xi_1,\ldots,\xi_e)$ ($e=h-s$), write $M_K=M\otimes_k K$, $L_0=K^{1/p}$, $R_0=L_0[\xi]$, $Q_y|_V=(P_y|_V)^{1/p}\in R_{0,d_0}$, $\Omega_0=\mathbb P(V)_K\setminus\{P_y|_V=0\}$, and $t_V=\max_{u\in V}\operatorname{rank}_K(X(u)^{p-1}|_{M_K^{d+n}})$ for a fixed degree $d$. At any point $u\in\Omega_0$, write $A_u=\kappa(u)[t]/(t^p)$ with $t\mapsto X(u)$, and let $\beta_j(u)$ be the rank in degree $j$ of the minimal bounded free $A_u$-model $P_u$ of $(M_{\kappa(u)},m_y)|_{A_u}$ (\cite[Theorem~4.1(c)]{Goel26BoundedNorms}). Write $(M,m_z)$ for the universal multiplication complex over $U$, where $m_z$ denotes left cup multiplication by a variable $z\in U$. For any $kE$-equivariant direct summand $D'\subseteq(M,m_z)$, write $D'_K=D'\otimes_k K$, $D'_{\kappa(u)}=D'\otimes_k\kappa(u)$, $\mathcal D'=(D'_K\otimes_K\mathcal O_{\Omega_0},m_y)$, $\mathcal Z(D')=\{y\in U:H(D',m_y)\ne 0\}$, $b_j(D')=\max_{u\in k^h}\operatorname{rank}_k(X(u)^{p-1}|_{(D')^j})$, and $t_V(D')=\max_{u\in V}\operatorname{rank}_K(X(u)^{p-1}|_{(D'_K)^{d+n}})$ (written $t_V$ when $D'$ is fixed by context). For any $K$-subspace $W$ carrying a $K$-linear $kE$-action (such as $H^j(D'_K,m_y)$), write $\ker_E(W):=\{u\in K^h:X(u)W=0\}$ for its annihilator subspace. For any positive integer $D$, write $\operatorname{rad}(D)$ for the product of its distinct prime factors. For a fixed degree $d$ and subspace $V\subseteq K^h$, write $U_{\mathrm{rk}}\subseteq\mathbb P(V)_K$ for the dense open locus where $\operatorname{rank}(X(u)^{p-1}|_{M_K^{d+n}})$ achieves its generic maximum $t_V$, and $E_1$ (or $E_j$ in degree $j$) for the tautological norm-image vector bundle of rank $t_V$ (respectively, of generic norm rank in degree $j$). A \emph{$U$-connected segment} in a residue class modulo $n$ is a minimal nonempty graded $kE$-equivariant direct summand $D_\alpha$ of $(M,m_z)$ supported in consecutive degrees $d_{\min},d_{\min}+n,\ldots,d_{\min}+(\ell-1)n$ (its \emph{length} is $\ell$); since $U=(M^n)^E$, every $D_\alpha$ is a $kE$-equivariant direct summand of $(M,m_z)$ and inherits derived nilpotence and all cyclic-restriction theorems of \cite{Goel26BoundedNorms}.
+
+\subsection*{Idea of the proof}
+The proofs build on the derived cyclic perfection and universal Chow-ring framework of \cite{Goel26BoundedNorms} by introducing four geometric obstructions on the affine complement $\Omega_0=\mathbb P(V)_K\setminus\{P_y|_V=0\}$.
+
+First, to control mod-$p$ Chow groups without requiring $p\nmid d_0$ (Section~\ref{sec:modp}), we apply iterated $K$-linear Frobenius-transported derivations $D_j^M$ to $(Q_y|_V)^M$ inside the localized ring $R_{0,\mathfrak Q}$. Because $D_j$ kills $K[\xi]$ while $D_j(Q_y|_V)=H_j|_V$ generates an ideal of height at least $r-c-s$, Leibniz's rule forces $(Q_y|_V)^{p-1}\notin I R_{0,\mathfrak Q}$ whenever $\operatorname{ht}(\mathfrak P)<r-c-s$, yielding $p\mid\deg(W)$ for every low-codimension subvariety $W\subseteq\{P_y|_V=0\}$ and hence $\mathrm{CH}^k(\mathbb P(V)_K)/p\xrightarrow{\sim}\mathrm{CH}^k(\Omega_0)/p$ (Theorem~\ref{nilp:modp}). When $p\nmid d_0$, the truncated cyclic Chow ring $\mathrm{CH}^j(\Omega_2)\cong(\mathbb Z/D_n\mathbb Z)H^j$ of \cite[Theorem~16.1]{Goel26BoundedNorms} turns Whitney sum relations into exact factorizations in the UFD $\mathbb F_q[X,Y]$ for every prime $q\mid D_n$ (Theorem~\ref{fqxy:chern}). On a constant-rank locally free $\mathcal A$-resolution above the height threshold, a nonzero rank defect $\delta=a_1+a_2-\beta$ produces a bundle $\mathcal K$ wedged between twist~$0$ and twist~$p$, forcing $\operatorname{rad}(D_n)\mid p$ and hence $\delta=0$ (Theorem~\ref{delta:zero}); likewise, comparing Chern classes of the two-degree bundle isomorphism $\mathcal O_{\Omega_0}^{\oplus a}\cong\mathcal O_{\Omega_0}(p(m+1)/2)^{\oplus a}$ in $\mathrm{CH}^j(\Omega_0)/D_n$ sharpens two-degree homology to $\operatorname{rad}(d_0)\mid(m+1)/2$ and $d_0\mid((m+1)/2)^a$ (Corollary~\ref{two:deg:sharp}).
+
+Second, on short $U$-connected segments (Section~\ref{sec:width5}), ruling out adjacent two-degree homology ($m=1$) removes $n\ge 2b+1$ from the width-$4n$ bound (Theorem~\ref{width4:alln}). On any three-consecutive-degree homology complex above the quadratic height threshold, dimension counting forces the middle cyclic rank $\beta_{d_2}(u)$ to be constant; Theorem~\ref{delta:zero} then yields $a_3\ge\beta_2$, contradicting $(p-1)\beta_2=(p-2)a_1+(p-1)a_3>(p-1)a_3$ and giving the arbitrary-$b$ width-$5n$ bound (Theorem~\ref{three:deg}, Corollary~\ref{width5:arbb}).
+
+Third, without assuming constant cyclic rank $\beta_{d+n}(u)$ (Sections~\ref{sec:jump}--\ref{sec:hier}), projecting $\ker(d_1)$ into the canonical rank-$a_1$ summand $\mathcal L_1/t\mathcal L_1\cong\mathcal O_{\Omega_2}(p)^{\oplus a_1}$ defines a global bundle morphism $\Phi:\mathcal O_{\Omega_2}^{\oplus a_2}\to\mathcal O_{\Omega_2}(p)^{\oplus a_1}$ of fibrewise rank $a_1+a_2-\beta_{d+n}(u)$ (Proposition~\ref{jump:phi}). For codimension $2\le c<r$ ($p\nmid d_0$), combining \cite[Lemma~11.1]{Goel26BoundedNorms} with Theorem~\ref{delta:zero} sharpens $a_1\le B-c+1$ to the strict jump $a_1\le B-c$ at linear $n\ge 2B-1$ (Theorem~\ref{strict:en}). If $a_1+a_2>\beta_{\max}$, Fulton's localized Porteous formula applied to $\Phi$ and evaluated by a Pascal--Vandermonde identity forces $d_0\mid C(a_1,u,v)$ independently of $p$ (Lemma~\ref{porteous:det}, Theorem~\ref{porteous:sum}). Otherwise $a_1+a_2=\beta_{\max}\le t_{V_2}$, and on the reduced preimage $(J_{0,Y})_{\mathrm{red}}$ of $J_0=Z(\Phi)$ in the graph closure $Y$ of the norm-image map, the norm-image bundle $E_1$ contains $\mathcal O(1)^{\oplus a_1}\oplus\mathcal O^{\oplus a_2}$ as a vector subbundle; capping Fulton's localized top Chern class $\mathbb Z(f^*\Phi)$ with the vanishing Chern class $c_k(\mathcal R)=0$ ($k=t_{V_2}-a_1-a_2+1$) pushes forward to $D_n\mid p^{a_1a_2}M_{a_1,k}$ with $M_{a_1,k}=O_B(p^k)$ (Theorem~\ref{j0:chern}). Since $k\le m$ (or $m+1$ with an extra factor of $p$ when $J_0=\Omega_2$), every component of codimension $B-m\le c<r$ is eliminated at polynomial degree $n=O_B(p^m)$ when $p\nmid d_0$ and $r\ge R_{\mathrm{hier}}(B,m)$ (Theorem~\ref{hier:elim}).
+
+Fourth, for $b_j\le 2$ and $r\ge 8$ (Section~\ref{sec:twoblock}), the unconditional codimension-two Chow ring $\mathrm{CH}^2(\Omega')/D_n$ of \cite[Theorem~9.1(b)]{Goel26BoundedNorms} ($\Omega'=\mathbb P(V')_K\setminus\{P_y|_{V'}=0\}$) bypasses $p\nmid d_0$ completely: at each inductive step a bundle map $\Psi_k:\mathcal O_{\Omega'}^{\oplus a}\to\mathcal O_{\Omega'}(d_k)$ rules out $a=2$ (via $c_2=0$) and $a=1$ (where the zero locus $J_k$ is empty, all of $\Omega'$, or a hypersurface whose irreducible components have degree at most $p-1$ by Zariski closure of $m_y\circ X(u)^{p-1}$), forcing $a=0$ whenever $d_0$ avoids a finite divisibility set and propagating $H^{d+jn}=0$, $\beta_{d+jn}\equiv 1$ from both ends to yield $D-d\ge(4L+4)n$ (Theorem~\ref{twoblock:prop}).
+
+\section{Frobenius-transported \texorpdfstring{$p$}{p}-th power nilpotency and all-codimension mod-\texorpdfstring{$p$}{p} Chow rings}\label{sec:modp}
+
+We begin with a short, purely algebraic proof that the universal mod-$p$ Chow-ring isomorphism holds in every codimension $1\le k<r-c-s$ for every odd $n\ge 1$, including the exceptional case $p\mid d_0$ where $\{Q_y=0\}$ can be everywhere singular over $\overline{L_0}$.
+
+\begin{theorem}\label{nilp:modp}
+Keep $d_2=\cdots=d_n=0$ for any odd integer $n\ge 1$ (without requiring $p\nmid d_0$). Let $Z\subseteq U$ be an irreducible closed subvariety of codimension $c$ with function field $K=k(Z)$ and generic point $y\in Z(K)$, let $V\subseteq K^h$ be a $K$-linear subspace of codimension $s$ with coordinates $\xi=(\xi_1,\ldots,\xi_e)$, and set $L_0=K^{1/p}$, $R_0=L_0[\xi]$, and $\Omega_0=\mathbb P(V)_K\setminus\{P_y|_V=0\}$.
+\begin{enumerate}[leftmargin=1.8em]
+\item[(a)] \emph{($p$-th power nilpotency.)} Let $I\subset K[\xi]$ be any homogeneous ideal such that $P_y|_V\in\sqrt{I}$, let $\mathfrak P\subset K[\xi]$ be any minimal prime of $I$ of height $k:=\operatorname{ht}(\mathfrak P)<r-c-s$, and let $\mathfrak Q=\sqrt{\mathfrak P R_0}$ be the unique prime of $R_0$ over $\mathfrak P$. Then
+\[
+  (Q_y|_V)^M\notin I R_{0,\mathfrak Q}\qquad\text{for every }1\le M\le p-1.
+\]
+\item[(b)] \emph{(All-codimension mod-$p$ Chow ring.)} Every irreducible closed subvariety $W\subseteq\{P_y|_V=0\}\subset\mathbb P(V)_K$ of codimension $k<r-c-s$ has degree divisible by $p$. Consequently, pullback induces an isomorphism
+\[
+  \mathrm{CH}^k(\mathbb P(V)_K)/p\,\mathrm{CH}^k(\mathbb P(V)_K)
+  \;\xrightarrow{\;\sim\;}\;
+  \mathrm{CH}^k(\Omega_0)/p\,\mathrm{CH}^k(\Omega_0)
+  \qquad\text{for every }1\le k<r-c-s.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).}
+Fix a basis of $U$ and write $y=(t_1,\ldots,t_N)\in Z(K)$ and $P_y|_V(\xi)=\sum_{i=1}^N t_i\widetilde F_i(\xi)^p\in K[\xi]_{D_n}$, so $Q_y|_V(\xi)=\sum_{i=1}^N t_i^{1/p}\widetilde F_i(\xi)\in R_{0,d_0}$. As in the proof of \cite[Theorem~9.1]{Goel26BoundedNorms}, since $k=\overline{\mathbb F}_p$ is perfect and $Z$ is reduced irreducible, $K/k$ has a separating transcendence basis $x_1,\ldots,x_m$ ($m=N-c$), and transporting $\partial/\partial x_j$ along $\varphi^{-1}:K\xrightarrow{\sim}L_0$ ($z\mapsto z^{1/p}$) yields $K$-linear derivations $D_1,\ldots,D_m:R_0\to R_0$ killing $K[\xi]$ and satisfying $H_j|_V:=D_j(Q_y|_V)=\sum_{i=1}^N(\partial t_i/\partial x_j)^{1/p}\widetilde F_i(\xi)$ with $\operatorname{ht}(H_1|_V,\ldots,H_m|_V)\ge r-c-s$ in $R_0$.
+
+Suppose for contradiction that $(Q_y|_V)^M\in I R_{0,\mathfrak Q}$ for some $1\le M\le p-1$. Extend each $D_j$ to a derivation of the local ring $R_{0,\mathfrak Q}$ by the quotient rule. Because $I$ is generated by elements of $K[\xi]$ and $D_j(K[\xi])=0$, we have $D_j(I R_{0,\mathfrak Q})\subseteq I R_{0,\mathfrak Q}$ for every $j$. Applying $D_j^M$ to $Q^M\in I R_{0,\mathfrak Q}$ (writing $Q=Q_y|_V$) by Leibniz's rule gives
+\[
+  D_j^M(Q^M)
+  =\sum_{j_1+\cdots+j_M=M}\frac{M!}{j_1!\cdots j_M!}D_j^{j_1}(Q)\cdots D_j^{j_M}(Q)
+  \in I R_{0,\mathfrak Q}\subseteq\mathfrak Q R_{0,\mathfrak Q}.
+\]
+In every summand other than $(j_1,\ldots,j_M)=(1,\ldots,1)$, at least one exponent $j_\alpha$ equals $0$, contributing a factor $Q\in\mathfrak Q R_{0,\mathfrak Q}$ (since $Q^p=P_y|_V\in\sqrt{I}\subseteq\mathfrak P\subseteq\mathfrak Q$). Hence
+\[
+  M!\cdot(H_j|_V)^M=M!\cdot(D_j(Q))^M\in\mathfrak Q R_{0,\mathfrak Q}.
+\]
+Because $1\le M\le p-1$, $M!$ is a unit in $\mathbb F_p$; primality of $\mathfrak Q R_{0,\mathfrak Q}$ forces $H_j|_V\in\mathfrak Q R_{0,\mathfrak Q}\cap R_0=\mathfrak Q$ for every $j=1,\ldots,m$. Since $R_0/K[\xi]$ is integral and purely inseparable, $\operatorname{ht}(\mathfrak Q)=\operatorname{ht}(\mathfrak P)\le k$, contradicting $r-c-s\le\operatorname{ht}(H_1|_V,\ldots,H_m|_V)\le\operatorname{ht}(\mathfrak Q)\le k$.
+
+\paragraph{Part (b).}
+Let $W=V(\mathfrak P)\subseteq\{P_y|_V=0\}\subset\mathbb P(V)_K$ be irreducible of codimension $k<r-c-s$, with homogeneous prime ideal $\mathfrak P\subset K[\xi]$ of height $k$, and put $\mathfrak Q=\sqrt{\mathfrak P R_0}$. Comparing Hilbert polynomials of $K[\xi]/\mathfrak P$ and $R_0/\mathfrak P R_0$ via a prime filtration of $R_0/\mathfrak P R_0$ gives $\deg(W)=\ell\cdot\deg(V(\mathfrak Q))$, where $\ell=\operatorname{length}_{R_{0,\mathfrak Q}}(R_{0,\mathfrak Q}/\mathfrak P R_{0,\mathfrak Q})$. Because $R_{0,\mathfrak Q}/\mathfrak P R_{0,\mathfrak Q}\cong L_0\otimes_K\kappa(\mathfrak P)$ has $\kappa(\mathfrak P)$-dimension $[L_0:K]=p^{\dim Z}=\ell\cdot[\kappa(\mathfrak Q):\kappa(\mathfrak P)]$, $\ell$ is a power of $p$.
+
+Applying Part~(a) to $I=\mathfrak P$ shows that $Q^{p-1}\notin\mathfrak P R_{0,\mathfrak Q}$. In the local ring $A=R_{0,\mathfrak Q}/\mathfrak P R_{0,\mathfrak Q}$, consider the descending chain of ideals $A\supseteq(Q)\supseteq(Q^2)\supseteq\cdots\supseteq(Q^{p-1})\supsetneq 0$. If $(Q^i)=(Q^{i+1})$ for some $0\le i\le p-2$, Nakayama's lemma (as $Q\in\mathfrak Q R_{0,\mathfrak Q}$) would give $Q^i=0$ in $A$, hence $Q^{p-1}=0$ in $A$, a contradiction. Thus $\ell=\operatorname{length}_A(A)\ge p$. Being a power of $p$, $\ell$ is divisible by $p$, so $p\mid\deg(W)$. The Chow localization exact sequence \cite[Tag~02RX]{Chow}
+\[
+  \mathrm{CH}_{e-1-k}\bigl(\{P_y|_V=0\}\bigr)\longrightarrow\mathrm{CH}^k(\mathbb P(V)_K)\longrightarrow\mathrm{CH}^k(\Omega_0)\longrightarrow 0
+\]
+then gives $\mathrm{CH}^k(\mathbb P(V)_K)/p\xrightarrow{\sim}\mathrm{CH}^k(\Omega_0)/p$ (providing a new purely algebraic proof of the mod-$p$ Chow isomorphism in \cite[Lemma~6.2(a) and Theorem~9.1]{Goel26BoundedNorms} via the ideal-level nilpotency of Part~(a)).
+\end{proof}
+
+\section{Homogeneous \texorpdfstring{$\mathbb F_q[X,Y]$}{Fq[X,Y]} Chern-polynomial obstructions, the \texorpdfstring{$\delta=0$}{delta=0} theorem, and sharp two-degree homology}\label{sec:fqxy}
+
+\begin{theorem}[Homogeneous {$\mathbb F_q[X,Y]$} Chern-polynomial obstruction]\label{fqxy:chern}
+Let $\Omega$ be a smooth quasi-projective scheme over a field $K$ equipped with a class $H\in\mathrm{CH}^1(\Omega)$, an integer $D\ge 2$, and an integer $N\ge 1$ such that $\mathrm{CH}^0(\Omega)=\mathbb Z[\Omega]$ and $\mathrm{CH}^j(\Omega)\cong(\mathbb Z/D\mathbb Z)H^j$ for every $1\le j\le N$. Suppose $\mathcal K$ is a vector bundle of rank $\delta\ge 0$ on $\Omega$ fitting into two short exact sequences of vector bundles on $\Omega$,
+\[
+  \text{(either }0\to\mathcal R\to\mathcal E_2\to\mathcal K\to 0\text{ or }0\to\mathcal K\to\mathcal E_2\to\mathcal R\to 0\text{)}
+\]
+and
+\[
+  \text{(either }0\to\mathcal K\to\mathcal E_1\to\mathcal Q'\to 0\text{ or }0\to\mathcal Q'\to\mathcal E_1\to\mathcal K\to 0\text{)},
+\]
+where $\mathcal E_1$ admits a finite filtration by vector subbundles with line-bundle quotients of first Chern classes $r_1 H,\ldots,r_{a_1} H$ ($r_i\in\mathbb Z$), $\mathcal E_2$ admits a finite filtration by vector subbundles with line-bundle quotients of first Chern classes $s_1 H,\ldots,s_{a_2} H$ ($s_j\in\mathbb Z$), and $\max(a_1,a_2)\le N$. Then for every prime $q\mid D$,
+\begin{equation}\label{fqxy:match}
+  \sum_{\alpha\in\mathbb F_q}
+    \min\Bigl(\#\{1\le i\le a_1:r_i\equiv\alpha\bmod q\},\;
+              \#\{1\le j\le a_2:s_j\equiv\alpha\bmod q\}\Bigr)
+  \;\ge\;\delta.
+\end{equation}
+In particular, if $r_i\equiv m_1\pmod D$ for all $i$, $s_j\equiv m_2\pmod D$ for all $j$, and $\delta\ge 1$, then $\operatorname{rad}(D)\mid(m_1-m_2)$.
+\end{theorem}
+
+\begin{proof}
+Fix a prime $q\mid D$. For any vector bundle $\mathcal E$ of rank $e\le N$ on $\Omega$, write $c_j(\mathcal E)=\gamma_j(\mathcal E)H^j$ in $\mathrm{CH}^j(\Omega)\cong(\mathbb Z/D\mathbb Z)H^j$ ($1\le j\le e$, $\gamma_0(\mathcal E)=1$) and define its homogeneous Chern polynomial
+\[
+  C_q(\mathcal E;X,Y):=\sum_{j=0}^{e}\overline{\gamma_j(\mathcal E)}\,X^{e-j}Y^j\;\in\;\mathbb F_q[X,Y]_e,
+\]
+where bars denote reduction modulo $q$. Because the coefficient of $X^e$ is $1$, $C_q(\mathcal E;X,Y)$ is a nonzero homogeneous polynomial of exact degree $e=\operatorname{rank}(\mathcal E)$.
+
+For any short exact sequence $0\to\mathcal A\to\mathcal B\to\mathcal C\to 0$ of vector bundles on $\Omega$ with $\operatorname{rank}(\mathcal B)=a+c\le N$ ($a=\operatorname{rank}\mathcal A$, $c=\operatorname{rank}\mathcal C$), the Whitney sum formula holds in $\mathrm{CH}^k(\Omega)$ for every $0\le k\le a+c\le N$, with $c_i(\mathcal A)=0$ for $i>a$ and $c_j(\mathcal C)=0$ for $j>c$. Thus $\gamma_k(\mathcal B)\equiv\sum_{i+j=k}\gamma_i(\mathcal A)\gamma_j(\mathcal C)\pmod D$ for all $0\le k\le a+c$, giving the exact polynomial identity
+\[
+  C_q(\mathcal B;X,Y)=C_q(\mathcal A;X,Y)\cdot C_q(\mathcal C;X,Y)\qquad\text{in }\mathbb F_q[X,Y].
+\]
+By induction along the filtrations of $\mathcal E_1$ and $\mathcal E_2$ (using $C_q(\mathcal L;X,Y)=X+\bar m Y$ for a line bundle with $c_1(\mathcal L)=mH$), we obtain
+\[
+  C_q(\mathcal E_1;X,Y)=\prod_{i=1}^{a_1}(X+\overline{r_i}Y),
+  \qquad
+  C_q(\mathcal E_2;X,Y)=\prod_{j=1}^{a_2}(X+\overline{s_j}Y).
+\]
+Since $\mathcal K$ is a subbundle or quotient bundle of both $\mathcal E_1$ and $\mathcal E_2$, $C_q(\mathcal K;X,Y)$ divides both $C_q(\mathcal E_1;X,Y)$ and $C_q(\mathcal E_2;X,Y)$ in the unique factorization domain $\mathbb F_q[X,Y]$. Because the linear forms $X+\alpha Y$ ($\alpha\in\mathbb F_q$) are pairwise non-associate irreducibles in $\mathbb F_q[X,Y]$, unique factorization yields
+\[
+  C_q(\mathcal K;X,Y)\;\Big|\;\prod_{\alpha\in\mathbb F_q}(X+\alpha Y)^{\min(\#\{i:r_i\equiv\alpha\bmod q\},\;\#\{j:s_j\equiv\alpha\bmod q\})}.
+\]
+Comparing homogeneous degrees gives \eqref{fqxy:match}. When $r_i\equiv m_1\pmod D$, $s_j\equiv m_2\pmod D$, and $\delta\ge 1$, the sum in \eqref{fqxy:match} can be positive only if $m_1\equiv m_2\pmod q$; since this holds for every prime $q\mid D$, we get $\operatorname{rad}(D)\mid(m_1-m_2)$.
+\end{proof}
+
+We now apply Theorem~\ref{fqxy:chern} to constant-rank locally free cyclic resolutions. Recall from \cite[Proposition~6.1 and Section~20]{Goel26BoundedNorms} that on $\Omega_0=\mathbb P(V)_K\setminus\{P_y|_V=0\}$, the sheaf of graded rings $\mathcal A=\bigoplus_{i=0}^{p-1}\mathcal O_{\Omega_0}(-i)t^i$ ($\deg t=1$) acts on $\mathcal D=(M_K\otimes_K\mathcal O_{\Omega_0},m_y)$ via $t\mapsto X(u)$, and $\mathcal D|_{\mathcal A}$ admits a bounded locally free $\mathcal A$-resolution $i:\mathcal P\to\mathcal D$ whose cone is $\mathcal O_{\Omega_0}$-contractible (so base change to every closed subscheme of $\Omega_0$ preserves the quasi-isomorphism).
+
+\begin{theorem}[Universal $\delta=0$ theorem for constant-rank $\mathcal A$-resolutions]\label{delta:zero}
+Keep $d_2=\cdots=d_n=0$ with $n\ge 3$ odd and $p\nmid d_0=(n+1)/2$. Let $Z\subseteq U$ be an irreducible closed subvariety of codimension $c$ with function field $K=k(Z)$ and generic point $y\in Z(K)$, and let $D'\subseteq(M,m_z)$ be a $kE$-equivariant direct summand in a single residue class modulo $n$ (for instance the whole residue class). Let $d$ be the least nonzero homology degree of $(D'_K,m_y)$, and put
+\[
+  a_1:=\dim_K H^d(D'_K,m_y)\ge 1,
+  \qquad
+  a_2:=\dim_K H^{d+n}(D'_K,m_y)\ge 0.
+\]
+Let $V_2\subseteq\{u\in K^h:X(u)H^d(D'_K,m_y)=0\text{ and }X(u)H^{d+n}(D'_K,m_y)=0\}$ be a $K$-linear subspace of codimension $s_2$, and set $\Omega_2=\mathbb P(V_2)_K\setminus\{P_y|_{V_2}=0\}$. Assume that:
+\begin{enumerate}[leftmargin=1.8em]
+\item[(i)] the minimal free cyclic rank $\beta_{d+n}(u)$ of $(D'_{\kappa(u)},m_y)|_{A_u}$ equals a constant $\beta$ at every point $u\in\Omega_2$; and
+\item[(ii)] $r-c-2s_2\ge 2\max(a_1,a_2)+1$ (or $r-c-s_2\ge 2\max(a_1,a_2)+1$ when $V_2$ is defined over $k$).
+\end{enumerate}
+Then:
+\begin{enumerate}[leftmargin=1.8em]
+\item[(a)] $\delta:=a_1+a_2-\beta=0$, i.e.\ $\beta=a_1+a_2\le t_{V_2}\le b_{d+n}(D')$;
+\item[(b)] on a locally free $\mathcal A$-resolution $\mathcal P$ of $\mathcal D'$ on $\Omega_2$ that is minimal in degrees $d$ and $d+n$ (i.e.\ $\mathcal P^{<d}=0$, $\operatorname{rank}_{\mathcal A}\mathcal P^d=a_1$, $\operatorname{rank}_{\mathcal A}\mathcal P^{d+n}=\beta$, with differentials $d_0:\mathcal P^d\to t\mathcal P^{d+n}$ and $d_1:\mathcal P^{d+n}\to t\mathcal P^{d+2n}$), one has $\operatorname{im}(d_0)=t\mathcal L_1$ for a rank-$a_1$ $\mathcal A$-direct summand $\mathcal L_1\subseteq\mathcal P^{d+n}$ with $\mathcal L_1/t\mathcal L_1\cong\mathcal O_{\Omega_2}(p)^{\oplus a_1}$ and $t^{p-1}\mathcal L_1\cong\mathcal O_{\Omega_2}(1)^{\oplus a_1}$, $\ker(d_1)=t\mathcal L_1+t^{p-1}\mathcal P^{d+n}$, and a split short exact sequence of vector bundles on $\Omega_2$:
+\[
+  0\longrightarrow\mathcal O_{\Omega_2}(1)^{\oplus a_1}
+   \longrightarrow t^{p-1}\mathcal P^{d+n}
+   \longrightarrow\mathcal O_{\Omega_2}^{\oplus a_2}
+   \longrightarrow 0;
+\]
+\item[(c)] at every $u\in\Omega_2$, one has $\beta_{d+2n}(u)\ge a_1+a_2=\beta$, and $d_1$ induces a fibrewise injective morphism of vector bundles on $\Omega_2$:
+\[
+  \mathcal O_{\Omega_2}(p)^{\oplus a_1}\oplus\mathcal O_{\Omega_2}(1)^{\oplus a_2}
+  \;\hookrightarrow\; t^{p-1}\mathcal P^{d+2n}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $t=X(u)$ kills $H^d(D'_K,m_y)$ on $V_2$, \cite[Theorem~4.1(c)]{Goel26BoundedNorms} gives $\beta_{<d}(u)=0$ and $\beta_d(u)=a_1$ at every $u\in\Omega_2$. Take a bounded locally free $\mathcal A$-resolution $\mathcal P\to\mathcal D'$ on the smooth affine scheme $\Omega_2$ as in \cite[Proposition~6.1]{Goel26BoundedNorms}. Splitting off $\mathcal P^{<d}$ and the constant-rank unit-entry summands of $d_0$ and $d_1$ (possible because $\Omega_2$ is affine and reduced and both $\beta_d(u)\equiv a_1$ and $\beta_{d+n}(u)\equiv\beta$ are constant, exactly as in the proof of \cite[Proposition~6.4(c)]{Goel26BoundedNorms}), we may assume $\mathcal P^{<d}=0$, $\operatorname{rank}_{\mathcal A}\mathcal P^d=a_1$, $\operatorname{rank}_{\mathcal A}\mathcal P^{d+n}=\beta$, $d_0(\mathcal P^d)\subseteq t\mathcal P^{d+n}$, and $d_1(\mathcal P^{d+n})\subseteq t\mathcal P^{d+2n}$.
+
+As in \cite[Section~20]{Goel26BoundedNorms}, $\mathcal B_0:=\mathcal P^d/t\mathcal P^d\cong (t^{p-1}\mathcal P^d)(p-1)\cong H^d(D'_K,m_y)\otimes_K\mathcal O_{\Omega_2}(p-1)\cong\mathcal O_{\Omega_2}(p-1)^{\oplus a_1}$. At every $u\in\Omega_2$, $\ker(d_{0,u})=t^{p-1}\mathcal P^d_u$, so $d_0$ induces a fibrewise injective map $\mathcal B_0\hookrightarrow t\mathcal P^{d+n}/t^2\mathcal P^{d+n}\cong(\mathcal P^{d+n}/t\mathcal P^{d+n})(-1)$. Lifting $d_0:\mathcal P^d\to t\mathcal P^{d+n}$ through multiplication by $t$ via projectivity of $\mathcal P^d$ on affine $\Omega_2$ yields a rank-$a_1$ $\mathcal A$-direct summand $\mathcal L_1\subseteq\mathcal P^{d+n}$ satisfying $\operatorname{im}(d_0)=t\mathcal L_1$ globally, with $\mathcal L_1/t\mathcal L_1\cong\mathcal B_0(1)\cong\mathcal O_{\Omega_2}(p)^{\oplus a_1}$ and $t^{p-1}\mathcal L_1\cong(\mathcal L_1/t\mathcal L_1)(-(p-1))\cong\mathcal O_{\Omega_2}(1)^{\oplus a_1}$. Set $\mathcal Q_1:=\mathcal P^{d+n}/\mathcal L_1$, a locally free $\mathcal A$-module of rank $\beta-a_1$.
+
+On $\Omega_2$, $t$ kills $H^{d+n}(\mathcal P)\cong H^{d+n}(D'_K,m_y)\otimes_K\mathcal O_{\Omega_2}\cong\mathcal O_{\Omega_2}^{\oplus a_2}$. Thus at every $u\in\Omega_2$, $t\cdot\ker(d_{1,u})\subseteq\operatorname{im}(d_{0,u})=t\mathcal L_{1,u}$, so any $x\in\ker(d_{1,u})$ projects into $t^{p-1}\mathcal Q_{1,u}$. Conversely, $d_1(\mathcal P^{d+n})\subseteq t\mathcal P^{d+2n}$ forces $t^{p-1}\mathcal P^{d+n}\subseteq\ker(d_1)$. Hence at every $u\in\Omega_2$,
+\begin{equation}\label{ker:d1:sandwich}
+  t\mathcal L_{1,u}+t^{p-1}\mathcal P_u^{d+n}
+  \;\subseteq\;\ker(d_{1,u})
+  \;\subseteq\;\mathcal L_{1,u}+t^{p-1}\mathcal P_u^{d+n}.
+\end{equation}
+Quotienting \eqref{ker:d1:sandwich} by $\operatorname{im}(d_0)=t\mathcal L_1$ exhibits $t^{p-1}\mathcal Q_1\cong(t\mathcal L_1+t^{p-1}\mathcal P^{d+n})/t\mathcal L_1$ as a vector subbundle of rank $\beta-a_1$ inside $H^{d+n}(\mathcal P)=\ker(d_1)/t\mathcal L_1\cong\mathcal O_{\Omega_2}^{\oplus a_2}$, and the quotient $\mathcal K:=H^{d+n}(\mathcal P)/t^{p-1}\mathcal Q_1$ is a vector bundle of rank $\delta:=a_2-(\beta-a_1)=a_1+a_2-\beta\ge 0$ injecting fibrewise into $(\mathcal L_1+t^{p-1}\mathcal P^{d+n})/(t\mathcal L_1+t^{p-1}\mathcal P^{d+n})\cong\mathcal L_1/t\mathcal L_1\cong\mathcal O_{\Omega_2}(p)^{\oplus a_1}$. Thus we obtain two short exact sequences of vector bundles on $\Omega_2$:
+\[
+  0\longrightarrow t^{p-1}\mathcal Q_1\longrightarrow\mathcal O_{\Omega_2}^{\oplus a_2}\longrightarrow\mathcal K\longrightarrow 0,
+  \qquad
+  0\longrightarrow\mathcal K\longrightarrow\mathcal O_{\Omega_2}(p)^{\oplus a_1}\longrightarrow\mathcal Q'\longrightarrow 0.
+\]
+By \cite[Theorem~16.1]{Goel26BoundedNorms} and hypothesis~(ii), $\mathrm{CH}^j(\Omega_2)\cong(\mathbb Z/D_n\mathbb Z)H^j$ for every $1\le j\le\max(a_1,a_2)$. If $\delta\ge 1$, Theorem~\ref{fqxy:chern} (with $m_1=p$, $m_2=0$) forces $\operatorname{rad}(D_n)\mid p$. Since $n\ge 3$ and $p\nmid d_0=(n+1)/2>1$, $d_0$ has a prime factor $q\ne p$ dividing $D_n=pd_0$, contradicting $q\mid p$. Hence $\delta=0$, proving Part~(a).
+
+For Part~(b), $\delta=0$ implies $\mathcal K=0$, so $\ker(d_1)=t\mathcal L_1+t^{p-1}\mathcal P^{d+n}$ and $t^{p-1}\mathcal Q_1\xrightarrow{\sim}H^{d+n}(\mathcal P)\cong\mathcal O_{\Omega_2}^{\oplus a_2}$. The exact sequence $0\to t^{p-1}\mathcal L_1\to t^{p-1}\mathcal P^{d+n}\to t^{p-1}\mathcal Q_1\to 0$ therefore becomes $0\to\mathcal O_{\Omega_2}(1)^{\oplus a_1}\to t^{p-1}\mathcal P^{d+n}\to\mathcal O_{\Omega_2}^{\oplus a_2}\to 0$, which splits because $\Omega_2$ is affine.
+
+For Part~(c), choose an $\mathcal A$-splitting $\mathcal P^{d+n}=\mathcal L_1\oplus\widetilde{\mathcal Q}_1$ on affine $\Omega_2$ ($\widetilde{\mathcal Q}_1\cong\mathcal Q_1$). Then $\ker(d_1)=t\mathcal L_1\oplus t^{p-1}\widetilde{\mathcal Q}_1$. Because $t\cdot d_1(\mathcal L_1)=d_1(t\mathcal L_1)=0$ and $\mathcal P^{d+2n}$ is locally free over $\mathcal A$, $d_1(\mathcal L_1)$ lies in $t^{p-1}\mathcal P^{d+2n}$, and $d_1$ induces a fibrewise injection $\mathcal L_1/t\mathcal L_1\cong\mathcal O_{\Omega_2}(p)^{\oplus a_1}\hookrightarrow t^{p-1}\mathcal P^{d+2n}$. Likewise, $\ker(d_1|_{\widetilde{\mathcal Q}_1})=t^{p-1}\widetilde{\mathcal Q}_1$, so $t^{p-2}d_1(\widetilde{\mathcal Q}_1)\subseteq t^{p-1}\mathcal P^{d+2n}$ and $t^{p-2}d_1$ induces a fibrewise injection $(\widetilde{\mathcal Q}_1/t\widetilde{\mathcal Q}_1)(-(p-2))\cong(t^{p-1}\widetilde{\mathcal Q}_1)(1)\cong\mathcal O_{\Omega_2}(1)^{\oplus a_2}\hookrightarrow t^{p-1}\mathcal P^{d+2n}$. Moreover, at every $u\in\Omega_2$, if $d_{1,u}(x)=t^{p-2}d_{1,u}(q)=d_{1,u}(t^{p-2}q)$ for $x\in\mathcal L_{1,u}$ and $q\in\widetilde{\mathcal Q}_{1,u}$, then $x-t^{p-2}q\in\ker(d_{1,u})=t\mathcal L_{1,u}\oplus t^{p-1}\widetilde{\mathcal Q}_{1,u}$, forcing $x\in t\mathcal L_{1,u}$ and $t^{p-2}q\in t^{p-1}\widetilde{\mathcal Q}_{1,u}$, hence $d_{1,u}(x)=t^{p-2}d_{1,u}(q)=0$. Thus $d_1(\mathcal L_1)\oplus t^{p-2}d_1(\widetilde{\mathcal Q}_1)\cong\mathcal O_{\Omega_2}(p)^{\oplus a_1}\oplus\mathcal O_{\Omega_2}(1)^{\oplus a_2}$ injects fibrewise into $t^{p-1}\mathcal P^{d+2n}$. Even if $\mathcal P^{d+2n}$ is not minimal at $d+2n$, at each $u\in\Omega_2$ splitting $\mathcal P_u=P_u^{\min}\oplus C_u$ ($C_u$ contractible with $C_u^{d+n}=0$ since $\mathcal P$ is minimal at $d+n$) shows $d_{1,u}(\mathcal P_u^{d+n})\subseteq P_u^{\min,d+2n}$, so $d_{1,u}(\mathcal L_{1,u})\oplus t^{p-2}d_{1,u}(\widetilde{\mathcal Q}_{1,u})\subseteq t^{p-1}P_u^{\min,d+2n}$; taking dimensions yields $\beta_{d+2n}(u)\ge a_1+a_2=\beta$.
+\end{proof}
+
+\begin{corollary}[Sharp two-degree homology obstruction]\label{two:deg:sharp}
+Keep $d_2=\cdots=d_n=0$ with $n\ge 3$ odd and $p\nmid d_0=(n+1)/2$. Let $Z\subseteq U$ be irreducible of codimension $c$, $K=k(Z)$, $y\in Z(K)$ generic, and let $D'\subseteq(M,m_z)$ be a $kE$-equivariant direct summand in a single residue class modulo $n$. Suppose $H^*(D'_K,m_y)$ is nonzero and concentrated in two degrees $d$ and $d+mn$ ($m\ge 1$), with $a_1=\dim_K H^d(D'_K,m_y)$ and $a_2=\dim_K H^{d+mn}(D'_K,m_y)$. Let $V\subseteq K^h$ be a subspace of codimension $s$ killing $H^d(D'_K,m_y)$ (and also $H^{d+mn}(D'_K,m_y)$ when $m\ge 2$), and assume
+\[
+  r-c-2s\ge 2\max(a_1,a_2)+1
+  \qquad(\text{or }r-c-s\ge 2\max(a_1,a_2)+1\text{ when }V\text{ is defined over }k)
+\]
+together with $r-c>\lfloor(\max(b_d(D'),b_{d+n}(D'))+1)^2/4\rfloor$ when $m=1$ and $r-c>\lfloor(b_d(D')+1)^2/4\rfloor+\lfloor(b_{d+mn}(D')+1)^2/4\rfloor$ when $m\ge 2$. Then $m$ is odd, $a_1=a_2=:a\ge 1$, and
+\[
+  \operatorname{rad}(d_0)\;\Big|\;\frac{m+1}{2},
+  \qquad
+  d_0\;\Big|\;\binom{a}{j}\left(\frac{m+1}{2}\right)^j\quad\text{for all }1\le j\le a
+  \qquad\Bigl(\text{in particular }d_0\;\Big|\;\left(\frac{m+1}{2}\right)^a\Bigr).
+\]
+In particular, adjacent two-degree homology ($m=1$) is impossible for every odd $n\ge 3$ with $p\nmid d_0$, regardless of $a$ and $b_j$.
+\end{corollary}
+
+\begin{proof}
+By \cite[Proposition~6.4(b)]{Goel26BoundedNorms}, $m$ is odd and $a_1=a_2=:a\ge 1$. Moreover, as shown in the proof of \cite[Proposition~6.4(b)--(c)]{Goel26BoundedNorms} (noting that for $m=1$, $t=X(u)$ killing $H^d$ automatically makes $d_P^d$ equal to $t$ times an invertible $a\times a$ matrix and hence automatically kills $H^{d+n}\cong(A_u/tA_u)^a$), on $\Omega_0=\mathbb P(V)_K\setminus\{P_y|_V=0\}$ the minimal locally free $\mathcal A$-resolution has constant rank $a$ in degrees $d,d+n,\ldots,d+mn$ and yields a global isomorphism of vector bundles
+\[
+  \mathcal O_{\Omega_0}^{\oplus a}\;\cong\;\mathcal O_{\Omega_0}\!\left(p\frac{m+1}{2}\right)^{\oplus a}.
+\]
+By \cite[Theorem~16.1]{Goel26BoundedNorms}, $\mathrm{CH}^j(\Omega_0)\cong(\mathbb Z/D_n\mathbb Z)H^j$ for all $1\le j\le a$. Comparing $j$-th Chern classes gives $\binom{a}{j}p^j((m+1)/2)^j\equiv 0\pmod{pd_0}$ for $1\le j\le a$; since $p\nmid d_0$, this yields $d_0\mid\binom{a}{j}((m+1)/2)^j$ for every $1\le j\le a$. Taking $j=a$ gives $d_0\mid((m+1)/2)^a$, hence $\operatorname{rad}(d_0)\mid(m+1)/2$. For $m=1$, $(m+1)/2=1$ forces $d_0=1$, contradicting $n\ge 3$.
+\end{proof}
+
+\section{Arbitrary-\texorpdfstring{$b$}{b} width-\texorpdfstring{$4n$}{4n} without \texorpdfstring{$n\ge 2b+1$}{n >= 2b+1}, impossibility of three-consecutive-degree homology, and arbitrary-\texorpdfstring{$b$}{b} width-\texorpdfstring{$5n$}{5n}}\label{sec:width5}
+
+\begin{theorem}[Width-$4n$ without $n\ge 2b+1$]\label{width4:alln}
+Keep $d_2=\cdots=d_n=0$ with $n\ge 3$ odd and $p\nmid d_0=(n+1)/2$.
+\begin{enumerate}[leftmargin=1.8em]
+\item[(a)] Let $D_\alpha$ be any individual $U$-connected segment of $M$ of length $\le 4$, and put $b:=\max_{j\in D_\alpha}b_j(D_\alpha)$. If $b\ge 1$ and $r>b^2+2b$ (or $b=0$ and $r\ge 4$), then $D_\alpha=0$.
+\item[(b)] Putting $b=\max_j b_j$, if every $U$-connected segment of $M$ has length $\le 4$ (in particular whenever $\dim X<4n$), then $r\le b^2+2b$ when $b\ge 1$ and $r\le 3$ when $b=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any nonzero $U$-connected segment $D_\alpha$ of length $\ell$, if $\operatorname{codim}_U\mathcal Z(D_\alpha)\ge\ell$, choosing an $\ell$-dimensional $k$-linear subspace $W\subseteq U$ meeting $\mathcal Z(D_\alpha)$ only at $0$ makes $D_\alpha$ free over $\Lambda(W)$ (as in \cite[Theorem~3.1]{Goel26BoundedNorms}), forcing $W^\ell\cdot D_\alpha\ne 0$ and contradicting length $\ell$. Hence $\operatorname{codim}_U\mathcal Z(D_\alpha)\le\ell-1$. On the other hand, if $I^{p-1}D_\alpha=0$, then $\mathcal Z(D_\alpha)\subseteq\ker(\pi\circ d_{n+1})$ by \cite[Theorem~4.1(c)]{Goel26BoundedNorms}, so $\operatorname{codim}_U\mathcal Z(D_\alpha)\ge r$; thus $I^{p-1}D_\alpha=0$ and $r\ge\ell$ force $D_\alpha=0$.
+
+Now let $D_\alpha$ have length $\le 4$. If $b=0$ and $r\ge 4$, then $I^{p-1}D_\alpha=0$ gives $D_\alpha=0$. Assume $b\ge 1$ and $r>b^2+2b$ (so $r\ge b^2+2b+1\ge b^2+b+2$). If $D_\alpha$ has length $\le 3$, \cite[Theorem~12.2(b)]{Goel26BoundedNorms} gives $I^{p-1}D_\alpha=0$, hence $D_\alpha=0$ since $r\ge 4$. Suppose $D_\alpha$ has length $4$ (degrees $d_0',d_0'+n,d_0'+2n,d_0'+3n$). As in the proof of \cite[Theorem~12.2(c)]{Goel26BoundedNorms}, $b_{d_0'}=b_{d_0'+3n}=0$ and $b_{d_0'+n}=b_{d_0'+2n}=:q\le b$. If $q>0$, the proof of \cite[Theorem~12.2(c)]{Goel26BoundedNorms} produces a $k$-linear subspace $W\subseteq U$ of codimension $c\le(q-j)q$ and a $k$-linear subspace $V\subseteq k^h$ of codimension $s\le(q-j)j$ (so $V$ is defined over $k$ and $c+s\le q^2-j^2\le b^2$) such that at the generic point $y\in W(K)$ ($K=k(W)$), $H^{d_0'}(D_\alpha\otimes K,m_y)=H^{d_0'+3n}(D_\alpha\otimes K,m_y)=0$, $H^{d_0'+n}(D_\alpha\otimes K,m_y)=L_K$ has dimension $q$ and is killed by $V_K$. Thus $H^*(D_\alpha\otimes K,m_y)$ is supported in the adjacent degrees $d_0'+n,d_0'+2n$ with $a_1=\dim_K H^{d_0'+n}(D_\alpha\otimes K,m_y)=q=b_{d_0'+2n}$. Because $V$ is defined over $k$ and
+\[
+  r-c-s\ge(b^2+2b+1)-b^2=2b+1\ge 2q+1\ge 3,
+\]
+the complement $\Omega_0=\mathbb P(V)_K\setminus\{P_y|_V=0\}$ is nonempty. At every $u\in\Omega_0$, $t=X(u)$ kills $H^{d_0'+n}(D_\alpha\otimes K,m_y)$, so the minimal bounded free $A_u$-model $P_u$ of $(D_\alpha\otimes\kappa(u),m_y)|_{A_u}$ is concentrated in degrees $d_0'+n,d_0'+2n$ with $\beta_{d_0'+n}(u)=q$ and $\ker(d_P)=t^{p-1}P_u^{d_0'+n}$. By Smith normal form over $A_u=\kappa(u)[t]/(t^p)$, every invariant factor of $d_P$ equals $t$, forcing $q\le\beta_{d_0'+2n}(u)\le b_{d_0'+2n}=q$, hence $\beta_{d_0'+2n}(u)=q$ and $H^{d_0'+2n}(D_\alpha\otimes\kappa(u),m_y)\cong(A_u/tA_u)^q$ (so $a_2=q$ and $t$ kills $H^{d_0'+2n}$ on $\Omega_0$). As in the proof of \cite[Proposition~6.4(c)]{Goel26BoundedNorms}, a minimal locally free $\mathcal A$-resolution on $\Omega_0$ yields a global bundle isomorphism $\mathcal O_{\Omega_0}^{\oplus q}\cong\mathcal O_{\Omega_0}(p)^{\oplus q}$. By \cite[Theorem~16.1]{Goel26BoundedNorms} (using $V$ defined over $k$ and $r-c-s\ge 2q+1$), $\mathrm{CH}^q(\Omega_0)\cong(\mathbb Z/D_n\mathbb Z)H^q$; comparing $c_q$ gives $p^q H^q=0$, so $pd_0\mid p^q$, forcing $d_0=1$ (as $p\nmid d_0$), contradicting $n\ge 3$. Hence $q=0$, so $I^{p-1}D_\alpha=0$ and therefore $D_\alpha=0$. Part~(b) follows because $M\ne 0$ has at least one nonzero $U$-connected segment.
+\end{proof}
+
+\begin{theorem}[Universal impossibility of three-consecutive-degree homology]\label{three:deg}
+Keep $d_2=\cdots=d_n=0$ with $p\ge 3$ odd, $n\ge 3$ odd, and $p\nmid d_0=(n+1)/2$. Let $Z\subseteq U$ be an irreducible closed subvariety of codimension $c$, $K=k(Z)$, $y\in Z(K)$ generic, and let $D'\subseteq(M,m_z)$ be a $kE$-equivariant direct summand in a single residue class modulo $n$. Suppose $H^*(D'_K,m_y)$ is supported in at most three consecutive degrees $d_1,d_2,d_3$ ($d_2=d_1+n$, $d_3=d_1+2n$). Put $b_{\mathrm{loc}}:=\max(b_{d_1}(D'),b_{d_2}(D'),b_{d_3}(D'))$. If
+\[
+  r-c\;\ge\;6\left\lfloor\frac{b_{\mathrm{loc}}^2}{4}\right\rfloor+2b_{\mathrm{loc}}+1,
+\]
+then $H^*(D'_K,m_y)=0$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $H^*(D'_K,m_y)\ne 0$. Note that for every $b_{\mathrm{loc}}\ge 0$,
+\[
+  6\left\lfloor\frac{b_{\mathrm{loc}}^2}{4}\right\rfloor+2b_{\mathrm{loc}}+1
+  \;>\;2\left\lfloor\frac{(b_{\mathrm{loc}}+1)^2}{4}\right\rfloor
+\]
+(check $b_{\mathrm{loc}}=0$: $1>0$; $b_{\mathrm{loc}}=1$: $3>2$; $b_{\mathrm{loc}}=2$: $11>4$; for $b_{\mathrm{loc}}\ge 2$, $\frac{3}{2}b_{\mathrm{loc}}^2-\frac{3}{2}+2b_{\mathrm{loc}}+1>\frac{1}{2}(b_{\mathrm{loc}}+1)^2$). By \cite[Theorem~5.3]{Goel26BoundedNorms}, $a_i:=\dim_K H^{d_i}(D'_K,m_y)\le b_{d_i}(D')\le b_{\mathrm{loc}}$ for $i=1,2,3$ (in particular $b_{\mathrm{loc}}\ge 1$).
+\begin{itemize}[leftmargin=1.5em]
+\item If at most one $a_i$ is nonzero, \cite[Proposition~6.4(a)]{Goel26BoundedNorms} gives a contradiction.
+\item If $a_2=0$ and $a_1,a_3\ge 1$, then $H^*(D'_K,m_y)$ sits in two degrees at distance $2n$ ($m=2$ even), contradicting \cite[Proposition~6.4(b)]{Goel26BoundedNorms}.
+\item If $a_1=0$ (so $a_2,a_3\ge 1$) or $a_3=0$ (so $a_1,a_2\ge 1$), then $H^*(D'_K,m_y)$ sits in two adjacent degrees ($m=1$). Taking $V_1$ killing the lower homology group has $s_1\le\lfloor b_{\mathrm{loc}}^2/4\rfloor$, so $r-c-2s_1\ge 4\lfloor b_{\mathrm{loc}}^2/4\rfloor+2b_{\mathrm{loc}}+1\ge 2\max(a_i)+1$, contradicting Corollary~\ref{two:deg:sharp}.
+\end{itemize}
+Hence $a_1,a_2,a_3\ge 1$.
+
+Let $V_3:=\{u\in K^h:X(u)H^{d_i}(D'_K,m_y)=0\text{ for }i=1,2,3\}$. By Schur--Jacobson,
+\[
+  s_3:=\operatorname{codim}_{K^h}V_3
+  \;\le\;\left\lfloor\frac{a_1^2}{4}\right\rfloor+\left\lfloor\frac{a_2^2}{4}\right\rfloor+\left\lfloor\frac{a_3^2}{4}\right\rfloor
+  \;\le\;3\left\lfloor\frac{b_{\mathrm{loc}}^2}{4}\right\rfloor.
+\]
+Thus $r-c-2s_3\ge 2b_{\mathrm{loc}}+1\ge 2\max(a_1,a_2)+1$, and in particular $\Omega_3:=\mathbb P(V_3)_K\setminus\{P_y|_{V_3}=0\}$ is nonempty.
+
+At every point $u\in\Omega_3$, the minimal bounded free $A_u$-model $P_u$ of $(D'_{\kappa(u)},m_y)|_{A_u}$ satisfies $P_u^{<d_1}=0$ and $P_u^{>d_3}=0$ by \cite[Theorem~4.1(c) and Remark~4.2]{Goel26BoundedNorms}, so $P_u$ is a three-term minimal complex
+\[
+  0\longrightarrow P_u^{d_1}\xrightarrow{\;d_0\;}P_u^{d_2}\xrightarrow{\;d_1\;}P_u^{d_3}\longrightarrow 0.
+\]
+Because $t=X(u)$ kills $H^{d_1}(P_u)$, we have $\beta_{d_1}(u)=a_1$, $\ker(d_0)=t^{p-1}P_u^{d_1}$, and $\dim\operatorname{im}(d_0)=(p-1)a_1$. Symmetrically, because $d_1$ is minimal ($\operatorname{im}(d_1)\subseteq tP_u^{d_3}$) and $t$ kills $H^{d_3}(P_u)=P_u^{d_3}/\operatorname{im}(d_1)$, we must have $\operatorname{im}(d_1)=tP_u^{d_3}$, $\beta_{d_3}(u)=a_3$, and $\dim\operatorname{im}(d_1)=(p-1)a_3$. Counting dimensions in degree $d_2$ yields
+\begin{equation}\label{three:dim}
+  a_2=\dim H^{d_2}(P_u)=\dim\ker(d_1)-\dim\operatorname{im}(d_0)=p\beta_{d_2}(u)-(p-1)(a_1+a_3)
+\end{equation}
+at every point $u\in\Omega_3$. Consequently, $\beta_{d_2}(u)$ is identically equal to a constant $\beta_2$ on all of $\Omega_3$!
+
+Since $r-c-2s_3\ge 2\max(a_1,a_2)+1$, Theorem~\ref{delta:zero}(a) and~(c) apply on $\Omega_3$, yielding
+\[
+  a_1+a_2=\beta_2
+  \qquad\text{and}\qquad
+  a_3=\beta_{d_3}(u)\ge a_1+a_2=\beta_2.
+\]
+Substituting $a_2=\beta_2-a_1$ into \eqref{three:dim} gives
+\[
+  p\beta_2=(\beta_2-a_1)+(p-1)(a_1+a_3)=\beta_2+(p-2)a_1+(p-1)a_3,
+\]
+whence $(p-1)\beta_2=(p-2)a_1+(p-1)a_3$. Since $p\ge 3$ and $a_1\ge 1$, this forces $\beta_2>a_3$, contradicting $a_3\ge\beta_2$.
+\end{proof}
+
+\begin{corollary}[Arbitrary-$b$ uniform-in-$p$ width-$5n$ theorem]\label{width5:arbb}
+Keep $d_2=\cdots=d_n=0$ with $p\ge 3$ odd, $n\ge 3$ odd, and $p\nmid d_0=(n+1)/2$.
+\begin{enumerate}[leftmargin=1.8em]
+\item[(a)] Let $D_\alpha$ be any individual $U$-connected segment of $M$ of length $\le 5$, and put $b:=\max_{j\in D_\alpha}b_j(D_\alpha)$. If $b\ge 1$ and $r\ge 6\lfloor b^2/4\rfloor+2b+5$ (or $b=0$ and $r\ge 5$), then $D_\alpha=0$.
+\item[(b)] Putting $b=\max_j b_j$, if every $U$-connected segment of $M$ has length $\le 5$ (in particular whenever $\dim X<5n$), then $r\le 6\lfloor b^2/4\rfloor+2b+4$ when $b\ge 1$ and $r\le 4$ when $b=0$ (uniform in $p$ and $h$).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Suppose $D_\alpha\ne 0$ has length $\le 5$. If $b=0$, then $I^{p-1}D_\alpha=0$ forces $r\le 4$ as in the proof of Theorem~\ref{width4:alln}. Assume $b\ge 1$ and $r\ge 6\lfloor b^2/4\rfloor+2b+5$. For length $\le 4$, note that $6\lfloor b^2/4\rfloor+2b+5\ge b^2+2b+1$ for all $b\ge 1$ (check $b=1$: $7\ge 4$; $b=2$: $15\ge 9$; for $b\ge 2$, $\frac{3}{2}b^2-\frac{3}{2}+2b+5>b^2+2b+1$), so Theorem~\ref{width4:alln}(a) gives $D_\alpha=0$.
+
+Assume $D_\alpha$ has length $5$ (degrees $d_0',d_0'+n,d_0'+2n,d_0'+3n,d_0'+4n$). Since $r\ge b^2+b+2$, \cite[Theorem~7.2]{Goel26BoundedNorms} forces $b_{d_0'}(D_\alpha)=b_{d_0'+4n}(D_\alpha)=0$. Because $D_\alpha\ne 0$ has length $5$, $\operatorname{codim}_U\mathcal Z(D_\alpha)\le 4<r$, so $\mathcal Z(D_\alpha)$ has an irreducible component $Z$ of codimension $c\le 4$. At the generic point $y\in Z(K)$ ($K=k(Z)$), \cite[Theorem~4.1(c)]{Goel26BoundedNorms} yields $H^{d_0'}(D_\alpha\otimes K,m_y)=H^{d_0'+4n}(D_\alpha\otimes K,m_y)=0$, so $H^*(D_\alpha\otimes K,m_y)$ is supported in the three consecutive degrees $d_0'+n,d_0'+2n,d_0'+3n$. Since $r-c\ge 6\lfloor b^2/4\rfloor+2b+1$, Theorem~\ref{three:deg} forces $H^*(D_\alpha\otimes K,m_y)=0$, contradicting $Z\subseteq\mathcal Z(D_\alpha)$. Part~(b) follows immediately.
+\end{proof}
+
+The same mechanism yields two further structural obstructions on longer segments.
+
+\begin{proposition}[Sparse two-block annihilation and four-degree homology obstructions]\label{sparse:four}
+Keep $d_2=\cdots=d_n=0$ with $p\ge 3$ odd, $n\ge 3$ odd, and $p\nmid d_0=(n+1)/2$.
+\begin{enumerate}[leftmargin=1.8em]
+\item[(a)] \emph{(Sparse two-block segments of arbitrary length.)} Let $D_\alpha$ be a $U$-connected segment of length $\ell$ such that at most two degrees in $D_\alpha$ have $b_j(D_\alpha)>0$, located at distance $mn$ ($m\ge 1$), and put $b=\max_{j\in D_\alpha}b_j(D_\alpha)$. Suppose either $m$ is even or $\operatorname{rad}(d_0)\nmid(m+1)/2$. If $r\ge\ell+4\lfloor b^2/4\rfloor+2b$ (or $r\ge\ell+2\lfloor b^2/4\rfloor+2b$ when $m=1$), then $D_\alpha=0$.
+\item[(b)] \emph{(Four-consecutive-degree homology with an interior gap.)} Let $Z\subseteq U$ be irreducible of codimension $c$, $K=k(Z)$, $y\in Z(K)$ generic, and let $D'\subseteq(M,m_z)$ be a $kE$-equivariant direct summand in a single residue class modulo $n$ whose homology $H^*(D'_K,m_y)$ is supported in four consecutive degrees $d_1,d_2,d_3,d_4$ ($d_{i+1}=d_i+n$) with $a_i=\dim_K H^{d_i}(D'_K,m_y)$ and $b_{\mathrm{loc}}=\max_{1\le i\le 4}b_{d_i}(D')$. Assume $r-c\ge 6\lfloor b_{\mathrm{loc}}^2/4\rfloor+2b_{\mathrm{loc}}+1$. If either $a_2=0$ and $a_3\ge 1$, or $a_3=0$ and $a_2\ge 1$, then $H^*(D'_K,m_y)=0$ (a contradiction).
+\item[(c)] \emph{(Constant-rank four-term complexes.)} In the setting of Part~(b), assume $a_1,a_2,a_3,a_4\ge 1$, $r-c\ge 8\lfloor b_{\mathrm{loc}}^2/4\rfloor+4b_{\mathrm{loc}}+1$, and $\beta_{d_2}(u)$ is constant on $\Omega_4:=\mathbb P(V_4)_K\setminus\{P_y|_{V_4}=0\}$ ($V_4=\bigcap_{i=1}^4\ker_E(H^{d_i})$). Then $a_1=a_4$, $a_2=a_3$, and every prime $q\mid d_0$ divides $p+1$. In particular, if $d_0$ has any prime factor $q\nmid(p+1)$, no such constant-rank four-term homology configuration exists.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{Part (a).}
+If $D_\alpha\ne 0$, then $\operatorname{codim}_U\mathcal Z(D_\alpha)\le\ell-1<r$, so $\mathcal Z(D_\alpha)$ has a component $Z$ of codimension $c\le\ell-1$. At $y\in Z(K)$, every degree with $b_j(D_\alpha)=0$ has vanishing homology by \cite[Theorem~4.1(c)]{Goel26BoundedNorms}, so $H^*(D_\alpha\otimes K,m_y)$ is nonzero and supported in at most the two degrees at distance $mn$. Since $r-c\ge 4\lfloor b^2/4\rfloor+2b+1$ (or $2\lfloor b^2/4\rfloor+2b+1$ for $m=1$), \cite[Proposition~6.4(a)--(b)]{Goel26BoundedNorms} and Corollary~\ref{two:deg:sharp} yield a contradiction.
+
+\paragraph{Part (b).}
+By duality (\cite[Remark~4.2]{Goel26BoundedNorms}), assume $a_2=0$ and $a_3\ge 1$. If $a_1=0$ or $a_4=0$, Theorem~\ref{three:deg} gives $H^*(D'_K,m_y)=0$, contradicting $a_3\ge 1$. Thus $a_1,a_3,a_4\ge 1$ and $a_2=0$. Let $V=\ker_E(H^{d_1})\cap\ker_E(H^{d_3})\cap\ker_E(H^{d_4})$ (codimension $s\le 3\lfloor b_{\mathrm{loc}}^2/4\rfloor$), $\Omega=\mathbb P(V)_K\setminus\{P_y|_V=0\}$. At every $u\in\Omega$, the minimal free $A_u$-model $P_u$ sits in degrees $d_1,d_2,d_3,d_4$ with $\beta_1(u)=a_1$, $\operatorname{im}(d_0)=tP_u^{d_2}$ and $\beta_2(u)=a_1$ (since $a_2=0$ forces $\ker(d_1)=\operatorname{im}(d_0)$ and $t^{p-1}P_u^{d_2}\subseteq\ker(d_1)$, whence $\beta_2(u)=a_1$ and $\dim\operatorname{im}(d_1)=a_1$), and $\beta_4(u)=a_4$, $\operatorname{im}(d_2)=tP_u^{d_4}$ ($\dim\operatorname{im}(d_2)=(p-1)a_4$). Hence
+\[
+  a_3=\dim H^{d_3}(P_u)=p\beta_3(u)-(p-1)a_4-a_1
+\]
+at every $u\in\Omega$, so $\beta_3(u)\equiv\beta_3$ is constant on $\Omega$. Applying Theorem~\ref{delta:zero}(a) to the reversed dual complex $(D')^*$ at degrees $(d_4,d_3)$ gives $\beta_3=a_3+a_4$. Substituting into the dimension formula yields $a_1=(p-1)a_3+a_4$. On the other hand, since $\ker(d_1)=tP_u^{d_2}$, we have $t\cdot d_1(P_u^{d_2})=0$, so $\operatorname{im}(d_1)\subseteq t^{p-1}P_u^{d_3}$; taking dimensions gives $a_1=\dim\operatorname{im}(d_1)\le\dim(t^{p-1}P_u^{d_3})=\beta_3=a_3+a_4$. Hence $(p-1)a_3+a_4\le a_3+a_4$, forcing $(p-2)a_3\le 0$, contradicting $p\ge 3$ and $a_3\ge 1$.
+
+\paragraph{Part (c).}
+On $\Omega_4$, the Euler characteristic identity $a_1-a_2+a_3-a_4=p(a_1-\beta_2(u)+\beta_3(u)-a_4)$ forces $\beta_3(u)$ to be constant whenever $\beta_2(u)$ is constant. Applying Theorem~\ref{delta:zero}(a) and~(c) in both directions yields $\beta_2=a_1+a_2\le\beta_3$ and $\beta_3=a_3+a_4\le\beta_2$, so $\beta_2=\beta_3$ and $a_1+a_2=a_3+a_4$. Plugging $\beta_2=\beta_3$ into the Euler characteristic identity gives $a_3-a_2=(p-1)(a_1-a_4)$; combined with $a_3-a_2=a_1-a_4$, this forces $(p-2)(a_1-a_4)=0$, hence $a_1=a_4$ and $a_2=a_3$.
+
+Now on the minimal locally free $\mathcal A$-resolution $\mathcal P$ on $\Omega_4$, Theorem~\ref{delta:zero}(b)--(c) gives $\mathcal P^{d_3}=\mathcal L_2''\oplus\mathcal L_2'$ with $\operatorname{rank}_{\mathcal A}\mathcal L_2''=a_1$, $\operatorname{rank}_{\mathcal A}\mathcal L_2'=a_2$, $t^{p-1}\mathcal L_2''=d_1(\mathcal L_1)\cong\mathcal O_{\Omega_4}(p)^{\oplus a_1}$, $t^{p-1}\mathcal L_2'\cong\mathcal O_{\Omega_4}(1)^{\oplus a_2}$, and $\operatorname{im}(d_1)=t^{p-1}\mathcal L_2''\oplus t\mathcal L_2'$. Because $t$ kills $H^{d_3}(\mathcal P)=\ker(d_2)/\operatorname{im}(d_1)\cong\mathcal O_{\Omega_4}^{\oplus a_2}$, we have $t\cdot\ker(d_2)\subseteq\operatorname{im}(d_1)$, whence $\ker(d_2)\subseteq t^{p-2}\mathcal L_2''\oplus\mathcal L_2'$. Quotienting by $\operatorname{im}(d_1)$ exhibits $\mathcal O_{\Omega_4}^{\oplus a_2}\cong H^{d_3}(\mathcal P)$ as a vector subbundle of
+\[
+  (t^{p-2}\mathcal L_2''/t^{p-1}\mathcal L_2'')\oplus(\mathcal L_2'/t\mathcal L_2')
+  \;\cong\;\mathcal O_{\Omega_4}(p+1)^{\oplus a_1}\oplus\mathcal O_{\Omega_4}(p)^{\oplus a_2}
+\]
+of rank $a_1+a_2\le 2b_{\mathrm{loc}}$. Since $r-c-2s_4\ge 4b_{\mathrm{loc}}+1\ge 2(a_1+a_2)+1$, \cite[Theorem~16.1]{Goel26BoundedNorms} and Theorem~\ref{fqxy:chern} (applied to $\mathcal K=\mathcal O_{\Omega_4}^{\oplus a_2}$, $\mathcal E_2=\mathcal O_{\Omega_4}^{\oplus a_2}$, $\mathcal E_1=\mathcal O_{\Omega_4}(p+1)^{\oplus a_1}\oplus\mathcal O_{\Omega_4}(p)^{\oplus a_2}$) imply that for every prime $q\mid d_0$ ($q\ne p$), at least $a_2\ge 1$ twists among $\{p+1,p\}$ vanish modulo $q$. Since $q\nmid p$, this forces $q\mid(p+1)$.
+\end{proof}
+
+\section{The canonical jump-locus morphism \texorpdfstring{$\Phi$}{Phi}, strict Eagon--Northcott jump, and universal \texorpdfstring{$p$}{p}-independent Porteous bounds}\label{sec:jump}
+
+We now drop the constant-rank hypothesis on $\beta_{d+n}(u)$ completely.
+
+\begin{proposition}[Canonical global jump-locus morphism $\Phi$]\label{jump:phi}
+Keep $d_2=\cdots=d_n=0$ ($n>0$ odd). Let $Z\subseteq U$ be irreducible of codimension $c$ with function field $K=k(Z)$ and generic point $y\in Z(K)$, let $D'\subseteq(M,m_z)$ be a $kE$-equivariant direct summand in a single residue class modulo $n$, let $d$ be the least nonzero homology degree of $(D'_K,m_y)$, and put $a_1=\dim_K H^d(D'_K,m_y)\ge 1$ and $a_2=\dim_K H^{d+n}(D'_K,m_y)\ge 0$. Let $V_2\subseteq\{u\in K^h:X(u)H^d(D'_K,m_y)=0\text{ and }X(u)H^{d+n}(D'_K,m_y)=0\}$ be a $K$-linear subspace of codimension $s_2$ with $\Omega_2:=\mathbb P(V_2)_K\setminus\{P_y|_{V_2}=0\}\ne\emptyset$. Then there is a canonical global morphism of vector bundles on $\Omega_2$,
+\[
+  \Phi:\;H^{d+n}(D'_K,m_y)\otimes_K\mathcal O_{\Omega_2}\;\cong\;\mathcal O_{\Omega_2}^{\oplus a_2}
+  \;\longrightarrow\;
+  \mathcal O_{\Omega_2}(p)^{\oplus a_1},
+\]
+such that at every point $u\in\Omega_2$,
+\begin{equation}\label{phi:rank}
+  \operatorname{rank}(\Phi(u))\;=\;a_1+a_2-\beta_{d+n}(u).
+\end{equation}
+In particular, at every point $u\in\Omega_2$ one has
+\begin{equation}\label{beta:sandwich}
+  \max(a_1,a_2)\;\le\;\beta_{d+n}(u)\;\le\;\min\bigl(a_1+a_2,\;t_{V_2}\bigr),
+\end{equation}
+and the zero locus $J_0:=Z(\Phi)=\{u\in\Omega_2:\Phi(u)=0\}$ coincides set-theoretically with the maximal-rank locus $\{u\in\Omega_2:\beta_{d+n}(u)=a_1+a_2\}$.
+\end{proposition}
+
+\begin{proof}
+Construct a bounded locally free $\mathcal A$-resolution $\mathcal P\to\mathcal D'$ on the smooth affine scheme $\Omega_2$ as in \cite[Proposition~6.1]{Goel26BoundedNorms}. Since $\beta_{<d}(u)=0$ and $\beta_d(u)\equiv a_1$ is constant on $\Omega_2$, we split off $\mathcal P^{<d}$ and the constant-rank unit-entry summand of $d_0$ so that $\mathcal P^{<d}=0$, $\operatorname{rank}_{\mathcal A}\mathcal P^d=a_1$, and $d_0(\mathcal P^d)\subseteq t\mathcal P^{d+n}$ (we do \emph{not} split $d_1$, whose rank mod~$t$ may vary). At every $u\in\Omega_2$, splitting $\mathcal P_u=P_u^{\min}\oplus C_u$ ($C_u$ contractible with $C_u^d=0$) shows that $\ker(d_{0,u})=t^{p-1}\mathcal P_u^d$ and that $d_{0,u}$ induces an injection $\mathcal P_u^d/t\mathcal P_u^d\hookrightarrow t\mathcal P_u^{d+n}/t^2\mathcal P_u^{d+n}\cong(\mathcal P_u^{d+n}/t\mathcal P_u^{d+n})(-1)$. Lifting $d_0:\mathcal P^d\to t\mathcal P^{d+n}$ through multiplication by $t$ via projectivity of $\mathcal P^d$ on affine $\Omega_2$ yields a rank-$a_1$ $\mathcal A$-direct summand $\mathcal L_1\subseteq\mathcal P^{d+n}$ satisfying $\operatorname{im}(d_0)=t\mathcal L_1$ globally and $\mathcal L_1/t\mathcal L_1\cong\mathcal O_{\Omega_2}(p)^{\oplus a_1}$ (independent of any constancy of $\beta_{d+n}$).
+
+Choose any $\mathcal A$-module complement $\mathcal P^{d+n}=\mathcal L_1\oplus\mathcal Q_1$ on affine $\Omega_2$, and consider the composite
+\[
+  \ker(d_1)\;\hookrightarrow\;\mathcal P^{d+n}\;\twoheadrightarrow\;\mathcal P^{d+n}/t\mathcal P^{d+n}\;=\;(\mathcal L_1/t\mathcal L_1)\oplus(\mathcal Q_1/t\mathcal Q_1).
+\]
+Because $t$ kills $H^{d+n}(\mathcal P)=\ker(d_1)/t\mathcal L_1$, every local section $z=z_1+z_2\in\ker(d_1)$ ($z_1\in\mathcal L_1$, $z_2\in\mathcal Q_1$) satisfies $tz\in t\mathcal L_1$, hence $tz_2=0$, so $z_2\in t^{p-1}\mathcal Q_1\subseteq t\mathcal Q_1$. Thus the image of $\ker(d_1)$ in $\mathcal P^{d+n}/t\mathcal P^{d+n}$ lies purely in the canonical subbundle $\mathcal L_1/t\mathcal L_1$ and vanishes on $\operatorname{im}(d_0)=t\mathcal L_1$. It therefore descends to a canonical global morphism of vector bundles
+\[
+  \Phi:\;H^{d+n}(\mathcal P)\cong H^{d+n}(D'_K,m_y)\otimes_K\mathcal O_{\Omega_2}\longrightarrow\mathcal L_1/t\mathcal L_1\cong\mathcal O_{\Omega_2}(p)^{\oplus a_1}.
+\]
+Fix $u\in\Omega_2$ and decompose $\mathcal P_u=P_u^{\min}\oplus C_u$ with $C_u^d=0$, so $d_{1,u}|_{C_u^{d+n}}:C_u^{d+n}\hookrightarrow C_u^{d+2n}$ is a split injection (onto a direct summand of $C_u^{d+2n}$) and $\ker(d_{1,u})=\ker(d_{1,u}|_{P_u^{\min,d+n}})$. Writing $P_u^{\min,d+n}=\overline{\mathcal L}_{1,u}\oplus\overline{\mathcal Q}_{1,u}$ with $\operatorname{im}(d_{0,u})=t\overline{\mathcal L}_{1,u}$ and $\operatorname{rank}_{A_u}\overline{\mathcal Q}_{1,u}=\beta_{d+n}(u)-a_1$, an element $[z]\in H^{d+n}(P_u^{\min})$ lies in $\ker(\Phi(u))$ if and only if $z\in\ker(d_{1,u})\cap tP_u^{\min,d+n}=t\overline{\mathcal L}_{1,u}\oplus t^{p-1}\overline{\mathcal Q}_{1,u}$ (as $t\cdot\ker(d_{1,u})\subseteq t\overline{\mathcal L}_{1,u}$ and $t^{p-1}\overline{\mathcal Q}_{1,u}\subseteq\ker(d_{1,u})$ by minimality of $P_u^{\min}$). Quotienting by $t\overline{\mathcal L}_{1,u}$ gives $\dim\ker(\Phi(u))=\dim(t^{p-1}\overline{\mathcal Q}_{1,u})=\beta_{d+n}(u)-a_1$. Hence
+\[
+  \operatorname{rank}(\Phi(u))=a_2-\dim\ker(\Phi(u))=a_1+a_2-\beta_{d+n}(u).
+\]
+Since $0\le\operatorname{rank}(\Phi(u))\le a_1$ and $\beta_{d+n}(u)\le t_{V_2}$, \eqref{beta:sandwich} and the identification of $J_0=Z(\Phi)$ follow immediately.
+\end{proof}
+
+\begin{theorem}[Strict Eagon--Northcott jump]\label{strict:en}
+Keep $d_2=\cdots=d_n=0$ with $p\nmid d_0=(n+1)/2$, let $B\ge 2$, and suppose $b_j\le B$ for all $j$. Let $Z\subseteq\mathcal Z$ be an irreducible component of codimension $c$ ($1\le c<r$), $K=k(Z)$, $y\in Z(K)$ generic, and $d$ the least nonzero homology degree of $(M_K,m_y)$ in a residue class modulo $n$ with nonzero homology. Put $a_1=\dim_K H^d(M_K,m_y)\ge 1$, $a_2=\dim_K H^{d+n}(M_K,m_y)$, and let $V_2=\ker_E(H^d)\cap\ker_E(H^{d+n})$.
+\begin{enumerate}[leftmargin=1.8em]
+\item[(a)] If $c\ge 2$, $n\ge 2B-1$ is odd, and $r\ge c+2\lfloor(B-c+1)^2/4\rfloor+2\lfloor B^2/4\rfloor+2B+1$, then
+\[
+  a_1\;\le\;t_{V_2}-c\;\le\;b_{d+n}-c\;\le\;B-c.
+\]
+\item[(b)] If $c=1$, $n\ge 2B+1$ is odd, and $r\ge 4+\lfloor(B+1)^2/4\rfloor$, then $a_1\le t_{V_1}-1\le b_{d+n}-1\le B-1$ (where $V_1=\ker_E(H^d)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Pass to the direct summand $D'$ of $M$ in the residue class of $d$ modulo $n$ (keeping $p_y$ isolated in $L_c\cap\mathcal Z(D')_K$ on a transverse $c$-plane $L_c\subset U_K$ as in \cite[Theorem~20.1]{Goel26BoundedNorms}). For Part~(b), note $r-1\ge 3+\lfloor(B+1)^2/4\rfloor>\lfloor(B+1)^2/4\rfloor$, so \cite[Theorem~5.3]{Goel26BoundedNorms} gives $a_1\le b_d\le B$ and hence $s_1=\operatorname{codim}V_1\le\lfloor B^2/4\rfloor$; thus $r-1-s_1\ge 3+\lfloor(B+1)^2/4\rfloor-\lfloor B^2/4\rfloor\ge 3$. In particular $\Omega_1=\mathbb P(V_1)_K\setminus\{P_y|_{V_1}=0\}$ is nonempty, so picking $u\in\Omega_1$ gives $a_1=\beta_d(u)\le\beta_{d+n}(u)\le t_{V_1}$. If $a_1=t_{V_1}$, then since $r-1-s_1\ge 3$, \cite[Theorem~9.1(c)]{Goel26BoundedNorms} forces $B\ge t_{V_1}\ge(n+1)/2\ge B+1$, a contradiction; hence $a_1\le t_{V_1}-1\le b_{d+n}-1\le B-1$.
+
+For Part~(a), \cite[Theorem~5.2]{Goel26BoundedNorms} gives $c\le b_{d+n}\le B$. By \cite[Lemma~11.1]{Goel26BoundedNorms} applied at every $u\in\Omega_2=\mathbb P(V_2)_K\setminus\{P_y|_{V_2}=0\}$ (note $r-c\ge 2\lfloor B^2/4\rfloor+2B+1>\lfloor(B+1)^2/4\rfloor$ for all $B\ge 2$), we have
+\begin{equation}\label{en:pointwise}
+  a_1+c-1\;\le\;\beta_{d+n}(u)\;\le\;t_{V_2}\;\le\;b_{d+n}\;\le\;B
+\end{equation}
+at every $u\in\Omega_2$. In particular $a_1\le t_{V_2}-c+1\le B-c+1$, so $s_2\le\lfloor(B-c+1)^2/4\rfloor+\lfloor B^2/4\rfloor$ and hence $r-c-2s_2\ge 2B+1\ge 2\max(a_1,a_2)+1$.
+
+Suppose for contradiction that $a_1=t_{V_2}-c+1$. Then \eqref{en:pointwise} forces $\beta_{d+n}(u)\equiv t_{V_2}$ to be constant on all of $\Omega_2$. Applying Theorem~\ref{delta:zero}(a)--(b) gives $a_1+a_2=t_{V_2}$ (hence $a_2=c-1\ge 1$) and a short exact sequence of vector bundles on $\Omega_2$:
+\[
+  0\longrightarrow\mathcal O_{\Omega_2}(1)^{\oplus a_1}
+   \longrightarrow t^{p-1}\mathcal P^{d+n}
+   \longrightarrow\mathcal O_{\Omega_2}^{\oplus a_2}
+   \longrightarrow 0.
+\]
+Because $\beta_{d+n}(u)\equiv t_{V_2}$ everywhere on $\Omega_2$, the norm rank $\operatorname{rank}(X(u)^{p-1}|_{M_{\kappa(u)}^{d+n}})$ equals $t_{V_2}$ everywhere on $\Omega_2$ (so $\Omega_2\subseteq U_{\mathrm{rk}}$), and the fibrewise injection $t^{p-1}\mathcal P^{d+n}\hookrightarrow E_1|_{\Omega_2}$ into the rank-$t_{V_2}$ norm-image bundle $E_1$ is an isomorphism. Factoring out the greatest common divisor of the $t_{V_2}\times t_{V_2}$ minors of $X(u)^{p-1}|_{M_K^{d+n}}$ on $V_2$ yields $\det(E_1|_{\Omega_2})\cong\mathcal O_{\Omega_2}(-b')$ for an integer $0\le b'\le t_{V_2}(p-1)$. Taking $\Lambda^{t_{V_2}}$ of the exact sequence gives $\mathcal O_{\Omega_2}(a_1+b')\cong\mathcal O_{\Omega_2}$ in $\operatorname{Pic}(\Omega_2)=\mathbb Z/D_n\mathbb Z$ (\cite[Theorem~9.1(a)]{Goel26BoundedNorms}), so $D_n=pd_0$ divides $a_1+b'$. However,
+\[
+  1\;\le\;a_1+b'\;\le\;a_1+t_{V_2}(p-1)\;=\;t_{V_2}p-(t_{V_2}-a_1)\;=\;t_{V_2}p-a_2\;<\;t_{V_2}p.
+\]
+Divisibility by $p$ therefore forces $a_1+b'\le(t_{V_2}-1)p$, whence $d_0\le t_{V_2}-1\le B-1$, contradicting $n\ge 2B-1$. Thus $a_1\le t_{V_2}-c\le b_{d+n}-c\le B-c$.
+\end{proof}
+
+To apply Fulton's Porteous formula to $\Phi$, we record an elementary closed evaluation of the binomial Toeplitz determinant.
+
+\begin{lemma}[Pascal--Vandermonde Porteous determinant]\label{porteous:det}
+For all integers $1\le v\le a_1$ and $u\ge 1$,
+\[
+  C(a_1,u,v):=\det\!\left(\binom{a_1}{v+j-i}\right)_{1\le i,j\le u}
+  \;=\;\prod_{i=1}^{u}\frac{(a_1+i-1)!\,(i-1)!}{(v+i-1)!\,(a_1-v+i-1)!}\;\ge\;1,
+\]
+with the standard convention $\binom{a_1}{m}=0$ for $m<0$ or $m>a_1$. Moreover, $C(a_1,u,a_1)=1$ for every $a_1,u\ge 1$.
+\end{lemma}
+
+\begin{proof}
+Let $M^{(0)}$ be the $u\times u$ matrix with entries $\binom{a_1}{v+j-i}$. Perform $u-1$ column-addition sweeps: for $r=1,\ldots,u-1$, replace column $j$ by column $j$ plus column $j-1$ sequentially for $j=u,u-1,\ldots,r+1$. By Pascal's identity $\binom{m}{k}+\binom{m}{k-1}=\binom{m+1}{k}$ (valid for all integers $k\in\mathbb Z$ when $m\ge 0$), after $r$ sweeps column $j$ ($j\ge r+1$) has $(i,j)$-entry $\binom{a_1+r}{v+j-i}$. Hence the final matrix $M^{(u-1)}$ has determinant $C(a_1,u,v)$ and $(i,j)$-entry $\binom{a_1+j-1}{v+j-i}$.
+
+Because $1\le v\le a_1$, we have $a_1-v+i-1\ge 0$ and $v+j-1\ge 1$ for all $1\le i,j\le u$. For every $1\le i,j\le u$,
+\[
+  \binom{a_1+j-1}{v+j-i}
+  \;=\;\frac{(a_1+j-1)!}{(v+j-1)!\,(a_1-v+i-1)!}\cdot\prod_{r=1}^{i-1}(v+j-r)
+\]
+(when $v+j-i<0$, both sides vanish because $0$ lies between $v+j-1\ge 1$ and $v+j-i+1\le 0$; when $v+j-i>a_1+j-1$, i.e.\ $i<1-(a_1-v)\le 1$, no such $i\ge 1$ exists). Factoring $(a_1+j-1)!/(v+j-1)!$ from column $j$ and $1/(a_1-v+i-1)!$ from row $i$ leaves the matrix whose $(i,j)$-entry is the monic degree-$(i-1)$ polynomial $\prod_{r=1}^{i-1}(v+j-r)$ in $j$, whose determinant equals the Vandermonde determinant $\prod_{1\le j<j'\le u}(j'-j)=\prod_{i=1}^{u}(i-1)!$. Multiplying back gives the product formula. Because $v\le a_1$, each factor satisfies $(a_1+i-1)!(i-1)!/((v+i-1)!(a_1-v+i-1)!)=\binom{a_1+i-1}{v}/\binom{v+i-1}{v}\ge 1$, with equality $1$ for every $i$ when $v=a_1$.
+\end{proof}
+
+\begin{theorem}[Universal $p$-independent Porteous obstruction on $a_1+a_2$]\label{porteous:sum}
+In the setting of Proposition~\ref{jump:phi}, assume $p\nmid d_0=(n+1)/2$, and let $\beta_{\max}:=\max_{u\in\Omega_2}\beta_{d+n}(u)\le t_{V_2}$. Suppose
+\[
+  k_0:=a_1+a_2-\beta_{\max}\;\ge\;1
+\]
+(which holds automatically whenever $a_1+a_2>t_{V_2}$), and put $u:=a_2-k_0+1\ge 1$ and $v:=a_1-k_0+1\ge 1$. If $r-c-2s_2\ge 2uv+1$ (or $r-c-s_2\ge 2uv+1$ when $V_2$ is defined over $k$), then
+\[
+  d_0\;=\;\frac{n+1}{2}\;\Big|\;C(a_1,u,v).
+\]
+In particular, if $b_j\le B$ for all $j$, $p\nmid d_0$, $r-c-2s_2\ge 2\lfloor(B+1)^2/4\rfloor+1$, and $n>2\max\{C(a_1,u,v):1\le k_0\le a_1\le B,\;1\le u\le B-a_1+1,\;v=a_1-k_0+1\}$ (a threshold completely independent of $p$), then $a_1+a_2=\beta_{\max}\le t_{V_2}\le B$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{jump:phi}, at every point $u_0\in\Omega_2$ the morphism $\Phi:\mathcal O_{\Omega_2}^{\oplus a_2}\to\mathcal O_{\Omega_2}(p)^{\oplus a_1}$ satisfies $\operatorname{rank}(\Phi(u_0))=a_1+a_2-\beta_{d+n}(u_0)\ge a_1+a_2-\beta_{\max}=k_0$. Thus the degeneracy locus $D_{k_0-1}(\Phi)=\{u_0\in\Omega_2:\operatorname{rank}(\Phi(u_0))\le k_0-1\}$ is empty. Note that $k_0\le a_1$ and $k_0\le a_2$ by \eqref{beta:sandwich}, so $1\le v\le a_1$ and $u\ge 1$. By Fulton's localized Porteous theorem \cite[Theorem~14.4(c)]{Fulton} applied to $\Phi:\mathcal E\to\mathcal F$ ($\mathcal E=\mathcal O_{\Omega_2}^{\oplus a_2}$, $\mathcal F=\mathcal O_{\Omega_2}(p)^{\oplus a_1}$) on the smooth scheme $\Omega_2$, the Porteous class vanishes in $\mathrm{CH}^{uv}(\Omega_2)$:
+\[
+  0\;=\;\Delta_v^{(u)}\bigl(c(\mathcal F-\mathcal E)\bigr)
+   \;=\;\det\!\left(\binom{a_1}{v+j-i}p^{v+j-i}H^{v+j-i}\right)_{1\le i,j\le u}
+   \;=\;C(a_1,u,v)\,p^{uv}H^{uv}.
+\]
+Because $r-c-2s_2\ge 2uv+1$ and $p\nmid d_0$, \cite[Theorem~16.1]{Goel26BoundedNorms} gives $\mathrm{CH}^{uv}(\Omega_2)\cong(\mathbb Z/D_n\mathbb Z)H^{uv}$, forcing $D_n=pd_0\mid C(a_1,u,v)p^{uv}$. Since $p\nmid d_0$, we conclude $d_0\mid C(a_1,u,v)$. Finally, if $a_1,a_2\le B$ and $k_0\ge 1$, then $\beta_{\max}\le B$ gives $u=a_2-(a_1+a_2-\beta_{\max})+1=\beta_{\max}-a_1+1\le B-a_1+1$, and $uv\le a_1(B-a_1+1)\le\lfloor(B+1)^2/4\rfloor$, yielding the stated $p$-independent bound.
+\end{proof}
+
+\section{Localized top-Chern obstructions on \texorpdfstring{$J_{0,Y}$}{J0,Y} and hierarchical polynomial-in-\texorpdfstring{$p$}{p} Carlsson rank theorems}\label{sec:hier}
+
+When $a_1+a_2\le t_{V_2}$ (the remaining regime after Theorem~\ref{porteous:sum}), let $f:Y\to\mathbb P(V_2)_K$ be the reduced graph closure of the rational norm-image map $[u]\mapsto X(u)^{p-1}M_K^{d+n}\in\operatorname{Gr}(t_{V_2},M_K^{d+n})$ with tautological rank-$t_{V_2}$ subbundle $E_1$, and let $J_{0,Y}:=f^{-1}(J_0)\subseteq\Omega_Y:=f^{-1}(\Omega_2)$ be the preimage of the maximal-rank jump locus $J_0=Z(\Phi)=\{u\in\Omega_2:\beta_{d+n}(u)=a_1+a_2\}$. On $(J_{0,Y})_{\mathrm{red}}$, $f^*\Phi$ carries a localized top Chern class and $E_1$ contains a rank-$(a_1+a_2)$ vector subbundle isomorphic to $\mathcal O(1)^{\oplus a_1}\oplus\mathcal O^{\oplus a_2}$.
+
+\begin{theorem}[Localized top-Chern pushforward obstruction on $J_{0,Y}$]\label{j0:chern}
+In the setting of Proposition~\ref{jump:phi}, put $t:=t_{V_2}\ge 1$, assume $a_1+a_2\le t$, and set
+\[
+  k:=t-(a_1+a_2)+1\;\ge\;1,
+  \qquad
+  S(t,a_1,k,p):=\sum_{i=0}^{k}\binom{a_1+k-1-i}{k-i}\binom{t}{i}(p-1)^i.
+\]
+\begin{enumerate}[leftmargin=1.8em]
+\item[(a)] \emph{(General case via $J_{0,Y}$.)} If $p\nmid d_0=(n+1)/2$ and $r-c-2s_2\ge 2(a_1a_2+k)+1$, then there exists an integer $M_{a_1,k}$ satisfying
+\[
+  \binom{a_1+k-1}{k}\;\le\;M_{a_1,k}\;\le\;S(t,a_1,k,p)
+  \qquad\text{and}\qquad
+  D_n=pd_0\;\Big|\;p^{a_1a_2}M_{a_1,k}.
+\]
+In particular, $d_0\mid M_{a_1,k}$, so $d_0\le S(t,a_1,k,p)$ (and when $k=1$, $M_{a_1,1}=a_1+b'\le tp-a_2$, where $b'\in[0,t(p-1)]$ is the Pl\"ucker degree of $\det(E_1)$).
+\item[(b)] \emph{(Constant-rank refinement when $J_0=\Omega_2$.)} If $\beta_{d+n}(u)\equiv a_1+a_2$ is constant on $\Omega_2$ and either $p\nmid d_0=(n+1)/2$ with $r-c-2s_2\ge 2k+1$, or $k=2$ with $r-c-s_2\ge 5$ (without requiring $p\nmid d_0$), then there exists an integer $M_{a_1,k}$ with $\binom{a_1+k-1}{k}\le M_{a_1,k}\le S(t,a_1,k,p)$ such that
+\[
+  D_n=pd_0\;\Big|\;M_{a_1,k},
+  \qquad\text{so}\qquad
+  d_0\;\le\;\left\lfloor\frac{S(t,a_1,k,p)}{p}\right\rfloor.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $f:Y\to X_V:=\mathbb P(V_2)_K$ be the reduced graph closure of the rational map $[u]\mapsto X(u)^{p-1}M_K^{d+n}\in\operatorname{Gr}(t,M_K^{d+n})$, with tautological rank-$t$ subbundle $E_1\subseteq M_K^{d+n}\otimes_K\mathcal O_Y$, and put $\Omega_Y:=f^{-1}(\Omega_2)\subseteq Y$. Because the composite $M_K^{d+n}\otimes f^*\mathcal O_{X_V}(-(p-1))\xrightarrow{X(u)^{p-1}}M_K^{d+n}\otimes\mathcal O_Y\twoheadrightarrow(M_K^{d+n}\otimes\mathcal O_Y)/E_1$ vanishes on the dense open isomorphism locus $f^{-1}(U_{\mathrm{rk}})\subseteq Y$, and $Y$ is reduced and irreducible while $(M_K^{d+n}\otimes\mathcal O_Y)/E_1$ is locally free, this composite vanishes identically on $Y$. Thus at every point $y_0\in Y$ over $u=f(y_0)$, we have
+\begin{equation}\label{norm:in:E1}
+  X(u)^{p-1}M_{\kappa(u)}^{d+n}\;\subseteq\;E_{1,y_0}.
+\end{equation}
+
+Let $J_0=Z(\Phi)\subseteq\Omega_2$ be the zero scheme of $\Phi\in H^0(\Omega_2,\mathcal{H}\!om(\mathcal O_{\Omega_2}^{\oplus a_2},\mathcal O_{\Omega_2}(p)^{\oplus a_1}))\cong H^0(\Omega_2,\mathcal O_{\Omega_2}(p)^{\oplus(a_1a_2)})$, and set $J_{0,Y}:=f^{-1}(J_0)=Z(f^*\Phi)\subseteq\Omega_Y$. By Proposition~\ref{jump:phi}, $\beta_d(u)\equiv a_1$ and $\beta_{d+n}(u)\equiv a_1+a_2$ are constant on the reduced affine scheme $J_{0,\mathrm{red}}\subseteq\Omega_2$. Pulling back the $\mathcal A$-resolution $\mathcal P\to\mathcal D'$ (whose cone is $\mathcal O_{\Omega_2}$-contractible) to $J_{0,\mathrm{red}}$ and splitting off the constant-rank contractible summand at $d+n$ yields a locally free $\mathcal A|_{J_{0,\mathrm{red}}}$-resolution $\mathcal P'\to\mathcal D'|_{J_{0,\mathrm{red}}}$ with $\mathcal P'^{<d}=0$, $\operatorname{rank}_{\mathcal A}\mathcal P'^d=a_1$, $\operatorname{rank}_{\mathcal A}\mathcal P'^{d+n}=a_1+a_2$, $d_0'(\mathcal P'^d)\subseteq t\mathcal P'^{d+n}$, and $d_1'(\mathcal P'^{d+n})\subseteq t\mathcal P'^{d+2n}$.
+
+Because $\delta=a_1+a_2-(a_1+a_2)=0$ on $J_{0,\mathrm{red}}$, the exact argument of Theorem~\ref{delta:zero}(b) (requiring no Chow ring on $J_{0,\mathrm{red}}$!) gives a split short exact sequence of vector bundles on $J_{0,\mathrm{red}}$:
+\[
+  0\longrightarrow\mathcal O_{J_{0,\mathrm{red}}}(1)^{\oplus a_1}
+   \longrightarrow t^{p-1}\mathcal P'^{d+n}
+   \longrightarrow\mathcal O_{J_{0,\mathrm{red}}}^{\oplus a_2}
+   \longrightarrow 0,
+\]
+so $t^{p-1}\mathcal P'^{d+n}\cong\mathcal O_{J_{0,\mathrm{red}}}(1)^{\oplus a_1}\oplus\mathcal O_{J_{0,\mathrm{red}}}^{\oplus a_2}$. Moreover, at every $u\in J_{0,\mathrm{red}}$, the quasi-isomorphism $i_u:P'_u\to(D'_{\kappa(u)},m_y)|_{A_u}$ has an $A_u$-linear retraction $r_u$ with $r_u\circ i_u=\mathrm{id}+dh+hd$; because $d_0'(P'^d_u)\subseteq tP'^{d+n}_u$ and $d_1'(P'^{d+n}_u)\subseteq tP'^{d+2n}_u$, both $dh$ and $hd$ annihilate $t^{p-1}P'^{d+n}_u$, so $i_u$ embeds $t^{p-1}P'^{d+n}_u$ injectively into $X(u)^{p-1}M_{\kappa(u)}^{d+n}$. Pulling back to $(J_{0,Y})_{\mathrm{red}}$ and combining with \eqref{norm:in:E1} yields a fibrewise injective bundle map
+\[
+  \mathcal O_{(J_{0,Y})_{\mathrm{red}}}(1)^{\oplus a_1}\oplus\mathcal O_{(J_{0,Y})_{\mathrm{red}}}^{\oplus a_2}
+  \;\hookrightarrow\; E_1|_{(J_{0,Y})_{\mathrm{red}}}
+\]
+on the reduced scheme $(J_{0,Y})_{\mathrm{red}}$. Dualizing gives a short exact sequence of vector bundles on $(J_{0,Y})_{\mathrm{red}}$,
+\[
+  0\longrightarrow\mathcal R
+   \longrightarrow E_1^\vee|_{(J_{0,Y})_{\mathrm{red}}}
+   \longrightarrow\mathcal O_{(J_{0,Y})_{\mathrm{red}}}(-1)^{\oplus a_1}\oplus\mathcal O_{(J_{0,Y})_{\mathrm{red}}}^{\oplus a_2}
+   \longrightarrow 0,
+\]
+where $\operatorname{rank}(\mathcal R)=t-(a_1+a_2)=k-1$. In the operational Chow ring $A^*((J_{0,Y})_{\mathrm{red}})$, Whitney's formula yields $c(\mathcal R)=c(E_1^\vee)(1-f^*H)^{-a_1}$, and since $\operatorname{rank}(\mathcal R)=k-1$, the degree-$k$ term vanishes:
+\begin{equation}\label{ck:R:zero}
+  c_k(\mathcal R)
+  \;=\;\sum_{i=0}^{k}\binom{a_1+k-1-i}{k-i}c_i(E_1^\vee)(f^*H)^{k-i}
+  \;=\;0
+  \qquad\text{in }A^k\bigl((J_{0,Y})_{\mathrm{red}}\bigr),
+\end{equation}
+using the negative binomial expansion $(1-f^*H)^{-a_1}=\sum_{j\ge 0}\binom{a_1+j-1}{j}(f^*H)^j$.
+
+\paragraph{Part (a).}
+By Fulton's localized top Chern class \cite[Section~14.1]{Fulton} applied to the section $f^*\Phi\in H^0\bigl(\Omega_Y,(f^*\mathcal O_{\Omega_2}(p))^{\oplus(a_1a_2)}\bigr)$ (identifying $\mathrm{CH}_*(J_{0,Y})=\mathrm{CH}_*((J_{0,Y})_{\mathrm{red}})$ via \cite[Section~1.3, Example~1.3.1(a)]{Fulton}), there exists a cycle class $\mathbb Z(f^*\Phi)\in\mathrm{CH}_{\dim Y-a_1a_2}((J_{0,Y})_{\mathrm{red}})$ whose pushforward along $\iota_Y:(J_{0,Y})_{\mathrm{red}}\hookrightarrow\Omega_Y$ is
+\[
+  \iota_{Y,*}(\mathbb Z(f^*\Phi))
+  \;=\;c_{a_1a_2}\!\left((f^*\mathcal O_{\Omega_2}(p))^{\oplus(a_1a_2)}\right)\cap[\Omega_Y]
+  \;=\;p^{a_1a_2}(f^*H)^{a_1a_2}\cap[\Omega_Y]
+\]
+(if $J_0=\emptyset$, then $\mathbb Z(f^*\Phi)=0$, so $p^{a_1a_2}(f^*H)^{a_1a_2}\cap[\Omega_Y]=0$ holds directly). Let $\alpha_k:=\sum_{i=0}^{k}\binom{a_1+k-1-i}{k-i}c_i(E_1^\vee)(f^*H)^{k-i}\in A^k(\Omega_Y)$. By \eqref{ck:R:zero}, $\iota_Y^*(\alpha_k)=c_k(\mathcal R)=0$ in $A^k((J_{0,Y})_{\mathrm{red}})$. Capping $\mathbb Z(f^*\Phi)$ with $\iota_Y^*(\alpha_k)=0$ and applying Fulton's projection formula \cite[Theorem~3.2(c)]{Fulton} gives
+\[\begin{aligned}
+  0&\;=\;\iota_{Y,*}\bigl(\iota_Y^*(\alpha_k)\cap\mathbb Z(f^*\Phi)\bigr)
+    \;=\;\alpha_k\cap\iota_{Y,*}(\mathbb Z(f^*\Phi))\\
+   &\;=\;p^{a_1a_2}\sum_{i=0}^{k}\binom{a_1+k-1-i}{k-i}c_i(E_1^\vee)(f^*H)^{a_1a_2+k-i}\cap[\Omega_Y]
+\end{aligned}\]
+in $\mathrm{CH}_{\dim Y-(a_1a_2+k)}(\Omega_Y)$. By Chow localization on $Y$ and proper pushforward along $f:Y\to X_V$ (noting that $f_*$ maps $\mathrm{CH}_*(Y\setminus\Omega_Y)$ into $\mathrm{CH}_*(\{P_y|_{V_2}=0\})$), setting $N_i:=\deg(f_*(c_i(E_1^\vee)\cap[Y]))$ ($N_0=1$) and
+\[
+  M_{a_1,k}:=\sum_{i=0}^{k}\binom{a_1+k-1-i}{k-i}N_i,
+\]
+we obtain $p^{a_1a_2}M_{a_1,k}H^{a_1a_2+k}=0$ in $\mathrm{CH}^{a_1a_2+k}(\Omega_2)$. By \cite[Theorem~16.1]{Goel26BoundedNorms}, $\mathrm{CH}^{a_1a_2+k}(\Omega_2)\cong(\mathbb Z/D_n\mathbb Z)H^{a_1a_2+k}$, forcing $D_n=pd_0\mid p^{a_1a_2}M_{a_1,k}$ and hence $d_0\mid M_{a_1,k}$ (since $p\nmid d_0$). Since $h\ge r$ and $r-c-2s_2\ge 2(a_1a_2+k)+1$, we have $e=h-s_2\ge r-s_2\ge 2k+1\ge k+1$, and $k\le t$ (since $a_1\ge 1$). Hence \cite[Theorem~17.1, equation~(17.1)]{Goel26BoundedNorms} gives $0\le N_i\le\binom{t}{i}(p-1)^i$ for every $1\le i\le k$, yielding $\binom{a_1+k-1}{k}\le M_{a_1,k}\le S(t,a_1,k,p)$. When $k=1$, $M_{a_1,1}=a_1+N_1=a_1+b'\le a_1+t(p-1)=tp-a_2$.
+
+\paragraph{Part (b).}
+When $J_0=\Omega_2$, we have $(J_{0,Y})_{\mathrm{red}}=\Omega_Y$ directly, so \eqref{ck:R:zero} holds on all of $\Omega_Y$ without capping with $p^{a_1a_2}(f^*H)^{a_1a_2}$. Pushing forward $c_k(\mathcal R)\cap[\Omega_Y]=0$ along $f$ gives $M_{a_1,k}H^k=0$ in $\mathrm{CH}^k(\Omega_2)$, whence $D_n=pd_0\mid M_{a_1,k}$ by \cite[Theorem~16.1]{Goel26BoundedNorms} (or \cite[Theorem~9.1(b)]{Goel26BoundedNorms} when $k=2$, without requiring $p\nmid d_0$), giving $d_0\le\lfloor S(t,a_1,k,p)/p\rfloor$.
+\end{proof}
+
+We now assemble Theorems~\ref{strict:en}, \ref{porteous:sum}, and~\ref{j0:chern} into our hierarchical polynomial-in-$p$ elimination and Carlsson rank theorem. For integers $B\ge 2$ and $1\le m\le B-2$, define the polynomial-in-$p$ degree bound (of degree $m$ in $p$) and quadratic-in-$B$ height bound:
+\[\begin{aligned}
+  D_{\mathrm{hier}}(B,m,p)
+  :=\max\!\Biggl(&
+     B-1,\;
+     \max_{\substack{1\le a_1\le m\\ 1\le k_0\le a_1\\ 1\le u\le B-a_1+1}}C(a_1,u,a_1-k_0+1),\\
+     &\max_{\substack{1\le a_1\le m\\ 1\le k\le m+1-a_1}}S(B,a_1,k,p),\;
+     \max_{\substack{1\le a_1\le m\\ 1\le k\le m+2-a_1}}\left\lfloor\frac{S(B,a_1,k,p)}{p}\right\rfloor
+    \Biggr),
+\end{aligned}\]
+\[\begin{aligned}
+  R_{\mathrm{hier}}(B,m)
+  :=\max\!\Biggl(&
+     3B+1+2\left\lfloor\frac{B^2}{4}\right\rfloor,\;
+     \max_{B-m\le c\le B-1}\!\left(c+2\left\lfloor\frac{(B-c+1)^2}{4}\right\rfloor+2\left\lfloor\frac{B^2}{4}\right\rfloor+2B+1\right),\\
+     &B+2\left\lfloor\frac{m^2}{4}\right\rfloor+2\left\lfloor\frac{B^2}{4}\right\rfloor+2\max_{1\le a_1\le m}a_1(B-a_1+1)
+    \Biggr),
+\end{aligned}\]
+and set $D_{\mathrm{hier}}(B,0,p):=B-1$, $R_{\mathrm{hier}}(B,0):=3B+1+2\lfloor B^2/4\rfloor$.
+
+\begin{theorem}[Hierarchical codimension-deficit elimination and Carlsson rank theorem]\label{hier:elim}
+Keep ordinary Borel vanishing $d_2=\cdots=d_n=0$ with $n$ odd and $p\nmid d_0=(n+1)/2$. Let $B\ge 2$ and assume $b_j\le B$ for every degree $j$.
+\begin{enumerate}[leftmargin=1.8em]
+\item[(a)] \emph{(Linear-in-$p$ elimination of $c\ge B-1$.)} If $B\ge 3$, $n\ge B(B-1)p+1$ is odd with $p\nmid d_0$, and $r\ge 3B+2+2\lfloor B^2/4\rfloor$, then $\mathcal Z$ has no irreducible component of codimension $c$ with $B-1\le c<r$.
+\item[(b)] \emph{(General polynomial-in-$p$ elimination of $c\ge B-m$.)} For every integer $0\le m\le B-2$, if $n>2D_{\mathrm{hier}}(B,m,p)=O_B(p^m)$ is odd with $p\nmid d_0$ and $r\ge R_{\mathrm{hier}}(B,m)$, then $\mathcal Z$ has no irreducible component of codimension $c$ with $B-m\le c<r$.
+\item[(c)] \emph{(Hierarchical Carlsson rank theorem.)} If $\operatorname{codim}_U\mathcal Z\ge B-m$ ($0\le m\le B-2$), $n>2D_{\mathrm{hier}}(B,m,p)$ is odd with $p\nmid d_0$, and $r\ge\max(R_{\mathrm{hier}}(B,m),h-3)$, then $\operatorname{codim}_U\mathcal Z\ge r$ and $\dim_k M\ge 2^h$. In particular, for $B\ge 3$ and $\operatorname{codim}_U\mathcal Z\ge B-1$, Carlsson's rank bound $\dim_k M\ge 2^h$ holds at linear-in-$p$ degree $n\ge B(B-1)p+1$ ($p\nmid d_0$) and height $r\ge\max(3B+2+2\lfloor B^2/4\rfloor,h-3)$ (for $B=3$ and $\operatorname{codim}_U\mathcal Z\ge 2$, $n\ge 6p+1$ and $r\ge\max(15,h-3)$, improving $2p^2+1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove Part~(b) first, then specialize to Part~(a) and deduce Part~(c).
+
+\paragraph{Part (b).}
+For $m=0$, this is \cite[Theorem~20.1]{Goel26BoundedNorms}. Assume $1\le m\le B-2$ and suppose for contradiction that $Z\subseteq\mathcal Z$ is an irreducible component of codimension $c$ with $B-m\le c<r$. By \cite[Theorem~5.2]{Goel26BoundedNorms}, $c\le b_{d+n}\le B$; the case $c=B$ is eliminated by \cite[Theorem~20.1]{Goel26BoundedNorms} since $d_0>D_{\mathrm{hier}}(B,m,p)\ge B-1$ (i.e.\ $n\ge 2B-1$) and $r\ge 3B+1+2\lfloor B^2/4\rfloor$. Thus $2\le B-m\le c\le B-1$.
+
+Let $d$ be the least nonzero homology degree of $(M_K,m_y)$ in a residue class modulo $n$ with nonzero homology, put $a_1=\dim_K H^d(M_K,m_y)\ge 1$, $a_2=\dim_K H^{d+n}(M_K,m_y)$, $V_2=\ker_E(H^d)\cap\ker_E(H^{d+n})$ (codimension $s_2\le\lfloor a_1^2/4\rfloor+\lfloor a_2^2/4\rfloor$), $t=t_{V_2}\le b_{d+n}\le B$, and $\beta_{\max}=\max_{u\in\Omega_2}\beta_{d+n}(u)\le t\le B$. Because $r\ge R_{\mathrm{hier}}(B,m)$ and $n\ge 2B-1$, Theorem~\ref{strict:en}(a) gives
+\[
+  1\;\le\;a_1\;\le\;t-c\;\le\;B-c\;\le\;m.
+\]
+Hence $s_2\le\lfloor m^2/4\rfloor+\lfloor B^2/4\rfloor$. By \cite[Lemma~11.1]{Goel26BoundedNorms} and \eqref{beta:sandwich}, at every $u\in\Omega_2$,
+\begin{equation}\label{hier:beta}
+  a_1+c-1\;\le\;\beta_{d+n}(u)\;\le\;\min(a_1+a_2,\;t),
+\end{equation}
+so $a_2\ge c-1\ge 1$. Consider three exhaustive cases:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Case 1: $a_1+a_2>\beta_{\max}$.} Put $k_0:=a_1+a_2-\beta_{\max}\ge 1$, $u:=a_2-k_0+1=\beta_{\max}-a_1+1\le B-a_1+1$, and $v:=a_1-k_0+1\le a_1$. Then $uv\le a_1(B-a_1+1)$ and $c\le B-1$, so
+\[
+  r-c-2s_2\;\ge\;R_{\mathrm{hier}}(B,m)-(B-1)-2\left\lfloor\frac{m^2}{4}\right\rfloor-2\left\lfloor\frac{B^2}{4}\right\rfloor
+  \;\ge\;2uv+1.
+\]
+Theorem~\ref{porteous:sum} gives $d_0\mid C(a_1,u,v)$, contradicting $d_0>D_{\mathrm{hier}}(B,m,p)$.
+
+\item \emph{Case 2: $a_1+a_2=\beta_{\max}\le t$ and $a_2=c-1$.} Then \eqref{hier:beta} forces $\beta_{d+n}(u)\equiv a_1+a_2$ to be constant on $\Omega_2$ ($J_0=\Omega_2$). Put $k:=t-(a_1+a_2)+1=t-(a_1+c-1)+1\le B-(a_1+B-m-1)+1=m+2-a_1$. Note that $k\le t\le B\le a_1(B-a_1+1)$ (since $1\le a_1\le m\le B-2$), so $r-c-2s_2\ge 2k+1$ (and $e=h-s_2\ge r-s_2>k+1$). Theorem~\ref{j0:chern}(b) yields $d_0\le\lfloor S(t,a_1,k,p)/p\rfloor\le\lfloor S(B,a_1,k,p)/p\rfloor\le D_{\mathrm{hier}}(B,m,p)$, a contradiction.
+
+\item \emph{Case 3: $a_1+a_2=\beta_{\max}\le t$ and $a_2\ge c$.} Put $k:=t-(a_1+a_2)+1\le B-(a_1+B-m)+1=m+1-a_1\le m$. Moreover, $a_1+a_2\le B$ gives
+\[
+  a_1a_2+k\;=\;a_1a_2+(t-a_1-a_2+1)\;\le\;(a_1-1)(a_2-1)+B\;\le\;(a_1-1)(B-a_1-1)+B\;\le\;a_1(B-a_1+1)
+\]
+(check: $(a_1-1)(B-a_1-1)+B=a_1(B-a_1)-B+a_1+1+B-a_1=a_1(B-a_1)+1\le a_1(B-a_1+1)$ for all $a_1\ge 1$). Hence $r-c-2s_2\ge 2(a_1a_2+k)+1$. Theorem~\ref{j0:chern}(a) gives $d_0\le S(t,a_1,k,p)\le S(B,a_1,k,p)\le D_{\mathrm{hier}}(B,m,p)$, a contradiction.
+\end{itemize}
+This eliminates every component of codimension $B-m\le c<r$.
+
+\paragraph{Part (a).}
+Set $m=1$ with $B\ge 3$. Then $a_1=1$ ($s_1=0$) in Cases~1--3, so:
+\begin{itemize}[leftmargin=1.5em]
+\item $C(1,u,1)=1$ (Lemma~\ref{porteous:det});
+\item $S(B,1,1,p)=B(p-1)+1\le Bp-2<\binom{B}{2}p$ (as $B\ge 3$);
+\item $S(B,1,2,p)=\binom{B}{2}(p-1)^2+B(p-1)+1=\binom{B}{2}p^2-B(B-2)p+\frac{(B-1)(B-2)}{2}<\binom{B}{2}p^2$ (since $p\ge 3$ gives $B(B-2)p\ge 3B(B-2)>\frac{(B-1)(B-2)}{2}$ for all $B\ge 3$), whence $\lfloor S(B,1,2,p)/p\rfloor\le\binom{B}{2}p-1$.
+\end{itemize}
+Thus $D_{\mathrm{hier}}(B,1,p)\le\binom{B}{2}p$, so $n\ge B(B-1)p+1$ gives $d_0>D_{\mathrm{hier}}(B,1,p)$. Moreover, $R_{\mathrm{hier}}(B,1)=\max(3B+1+2\lfloor B^2/4\rfloor,\;3B+2+2\lfloor B^2/4\rfloor,\;3B+2\lfloor B^2/4\rfloor)=3B+2+2\lfloor B^2/4\rfloor$.
+
+\paragraph{Part (c).}
+By Part~(b) (or Part~(a) at $m=1$), $\mathcal Z$ has no component of codimension $B-m\le c<r$. Since $\operatorname{codim}_U\mathcal Z\ge B-m$, we obtain $\operatorname{codim}_U\mathcal Z\ge r\ge h-3$, and \cite[Theorem~3.1]{Goel26BoundedNorms} yields $\dim_k M\ge 2^h$.
+\end{proof}
+
+\begin{remark}\label{hier:compare}
+In Theorem~\ref{hier:elim}(b), for $1\le m\le B-2$, the degree threshold $2D_{\mathrm{hier}}(B,m,p)$ is a polynomial of degree $m=B-c_{\min}$ in $p$ with leading term $2\max\!\bigl(\binom{B}{m},\binom{B}{m+1}\bigr)p^m$ (attained at $a_1=1$, independent of the exponential exponent $B-1$ in \cite[Theorem~18.1]{Goel26BoundedNorms}). For example, at $B=6$ and $p=11$, the unrestricted threshold of \cite[Theorem~18.1]{Goel26BoundedNorms} is $d_0>161{,}051$, whereas Theorem~\ref{hier:elim} gives $d_0>5$ for $c\ge 6$, $d_0>141$ for $c\ge 5$, $d_0>1{,}960$ for $c\ge 4$, and $d_0>21{,}561$ for $c\ge 3$.
+\end{remark}
+
+\section{Unconditional two-block width-\texorpdfstring{$(4L+4)n$}{(4L+4)n} propagation without \texorpdfstring{$p\nmid (n+1)/2$}{p not dividing (n+1)/2}}\label{sec:twoblock}
+
+Finally, we show that for two-block spaces ($b_j\le 2$) one can bypass $p\nmid d_0$ and higher-codimension Weak Lefschetz altogether, using only the unconditional codimension-two Chow ring $\mathrm{CH}^2(\Omega_0)/D_n$ of \cite[Theorem~9.1(b)]{Goel26BoundedNorms} to propagate vanishing homology arbitrarily far into any residue class below $n=2p+1$.
+
+\begin{theorem}[Two-block arbitrary-length width propagation]\label{twoblock:prop}
+Keep ordinary Borel vanishing $d_2=\cdots=d_n=0$ with $n\ge 5$ odd and $n\ne 2p-1$ (without requiring $p\nmid d_0=(n+1)/2$). Assume $b_j\le 2$ for every degree $j$. Let $L\ge 1$ be an integer such that $d_0=(n+1)/2$ divides none of the integers
+\[
+  \ell(\ell p+1),\qquad (\ell+1)(\ell p+1),\qquad (\ell+1)^2p\qquad(1\le\ell\le L).
+\]
+\begin{enumerate}[leftmargin=1.8em]
+\item[(a)] Assume $r\ge 8$. Let $D'\subseteq(M,m_z)$ be any $kE$-equivariant direct summand in a single residue class modulo $n$ (for instance a $U$-connected segment $D_\alpha$ or an entire residue class), and let $Z\subseteq\mathcal Z(D')$ be an irreducible component of $\mathcal Z(D')$ of codimension $c<r$ (necessarily $c\le 1$), with function field $K=k(Z)$, generic point $y\in Z(K)$, and $\Omega_0=\mathbb P^{h-1}_K\setminus\{P_y=0\}$. Letting $d$ and $D$ be the least and greatest nonzero homology degrees of $(D'_K,m_y)$, one has
+\[\begin{aligned}
+  H^{d+jn}(D'_K,m_y)&=H^{D-jn}(D'_K,m_y)=0,\\
+  \beta_{d+jn}(u)&=\beta_{D-jn}(u)=1
+  \qquad(1\le j\le 2L+1,\;u\in\Omega_0).
+\end{aligned}\]
+If moreover $d_0>2L+2$, then $D-d\ge(4L+4)n$ (at least $4L+5$ occupied degrees in $D'$).
+\item[(b)] Consequently, if $d_0>2L+2$ satisfies the divisibility hypothesis above, $b_j\le 2$ for all $j$, and every $U$-connected segment of $M$ has length $\le 4L+4$ (in particular whenever $\dim X<(4L+4)n$), then $r\le 4L+3$ (in particular, $r\le 7$ for width-$8n$ at $L=1$, $n\ge 9$ with $d_0\nmid 2(p+1)$ and $d_0\nmid 4p$); moreover, if $r\ge\max(8,h-3)$, then $\operatorname{codim}_U\mathcal Z\ge r$ and $\dim_k M\ge 2^h$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).}
+By \cite[Theorem~11.2(a)--(b)]{Goel26BoundedNorms} (whose proof applies verbatim to any $kE$-equivariant direct summand $D'$), $c\le 1$, $a_1=\dim_K H^d=1$ (so $E$ acts trivially on $H^d$ and $\Omega_0=\mathbb P^{h-1}_K\setminus\{P_y=0\}$), $H^{d+n}=0$, and $\beta_d(u)\equiv\beta_{d+n}(u)\equiv 1$ everywhere on $\Omega_0$ (with symmetrically $H^{D-n}=0$ and $\beta_D(u)\equiv\beta_{D-n}(u)\equiv 1$ on $\Omega_0$).
+
+We prove by induction on $1\le k\le 2L+1$ that $H^{d+jn}(D'_K,m_y)=0$ and $\beta_{d+jn}(u)\equiv 1$ on $\Omega_0$ for $1\le j\le k$, and that on a locally free $\mathcal A$-resolution $\mathcal P$ of $\mathcal D'$ minimal in degrees $\le d+kn$,
+\[
+  \mathcal P^{d+jn}/t\mathcal P^{d+jn}\;\cong\;
+  \begin{cases}
+    \mathcal O_{\Omega_0}(\ell p) & \text{if }j=2\ell-1\text{ is odd},\\
+    \mathcal O_{\Omega_0}(\ell p+p-1) & \text{if }j=2\ell\text{ is even}.
+  \end{cases}
+\]
+The base case $k=1$ ($\ell=1$) holds by \cite[Theorem~11.2(b)]{Goel26BoundedNorms} (as $\mathcal B_0=\mathcal P^d/t\mathcal P^d\cong\mathcal O(p-1)$ and $\operatorname{im}(d_0)=t\mathcal P^{d+n}$ gives $\mathcal B_1\cong\mathcal B_0(1)\cong\mathcal O(p)$).
+
+\smallskip\noindent\emph{Inductive step from $k=2\ell-1$ to $k+1=2\ell$ ($1\le\ell\le L$).}
+By the inductive hypothesis, $\ker(d_{2\ell-1})=\operatorname{im}(d_{2\ell-2})=t\mathcal P^{d+(2\ell-1)n}$ and $\mathcal P^{d+(2\ell-1)n}/t\mathcal P^{d+(2\ell-1)n}\cong\mathcal O_{\Omega_0}(\ell p)$. Hence $d_{2\ell-1}(\mathcal P^{d+(2\ell-1)n})=t^{p-1}\mathcal L_{2\ell}\cong\mathcal O_{\Omega_0}(\ell p)$ for a rank-$1$ $\mathcal A$-direct summand $\mathcal L_{2\ell}\subseteq\mathcal P^{d+2\ell n}$ on affine $\Omega_0$, with $t^{p-2}\mathcal L_{2\ell}/t^{p-1}\mathcal L_{2\ell}\cong\mathcal O_{\Omega_0}(\ell p+1)$. Put $a:=\dim_K H^{d+2\ell n}(D'_K,m_y)\in\{0,1,2\}$ (\cite[Theorem~5.3]{Goel26BoundedNorms}), $V'=\ker_E(H^{d+2\ell n}(D'_K,m_y))$ ($s'\le\lfloor a^2/4\rfloor\le 1$), and $\Omega'=\mathbb P(V')_K\setminus\{P_y|_{V'}=0\}$. Note $r-c-s'\ge 8-1-1=6\ge 5$, so \cite[Theorem~9.1(b)]{Goel26BoundedNorms} gives $\mathrm{CH}^2(\Omega')\cong(\mathbb Z/D_n\mathbb Z)H^2$ (with no $p\nmid d_0$ hypothesis!).
+
+Write $\mathcal P^{d+2\ell n}=\mathcal L_{2\ell}\oplus\mathcal Q_{2\ell}$ on $\Omega'$. Since $t$ kills $H^{d+2\ell n}(\mathcal P)|_{\Omega'}=\ker(d_{2\ell})/\operatorname{im}(d_{2\ell-1})\cong\mathcal O_{\Omega'}^{\oplus a}$, every $z=z_1+z_2\in\ker(d_{2\ell})$ satisfies $tz\in t^{p-1}\mathcal L_{2\ell}$, so $z_1\in t^{p-2}\mathcal L_{2\ell}$ and $z_2\in t^{p-1}\mathcal Q_{2\ell}$. Projecting to $t^{p-2}\mathcal L_{2\ell}/t^{p-1}\mathcal L_{2\ell}$ yields a global morphism of vector bundles on $\Omega'$:
+\[
+  \Psi_{2\ell}:\;\mathcal O_{\Omega'}^{\oplus a}\longrightarrow\mathcal O_{\Omega'}(\ell p+1),
+  \qquad
+  \operatorname{rank}(\Psi_{2\ell}(u))=1+a-\beta_{d+2\ell n}(u)\quad(\forall u\in\Omega').
+\]
+Since $\beta_{d+2\ell n}(u)\in\{1,2\}$ (as $\mathcal L_{2\ell}$ has rank $1$ and $b_{d+2\ell n}\le 2$):
+\begin{itemize}[leftmargin=1.5em]
+\item If $a=2$, then $\beta_{d+2\ell n}(u)\equiv 2$ on $\Omega'$, and $\Psi_{2\ell}$ is surjective with rank-$1$ kernel $t^{p-1}\mathcal Q_{2\ell}$. Computing $c_2(t^{p-1}\mathcal Q_{2\ell})=0$ from $c(t^{p-1}\mathcal Q_{2\ell})=(1+(\ell p+1)H)^{-1}$ gives $(\ell p+1)^2H^2=0$ in $\mathrm{CH}^2(\Omega')$, forcing $pd_0\mid(\ell p+1)^2$, impossible since $\gcd(p,\ell p+1)=1$.
+\item If $a=1$, then $\Psi_{2\ell}$ is a global section $\tau\in H^0(\Omega',\mathcal O_{\Omega'}(\ell p+1))$ whose zero locus is $J_{2\ell}:=\{u\in\Omega':\beta_{d+2\ell n}(u)=2\}$. If $J_{2\ell}=\emptyset$, then $\mathcal O_{\Omega'}\cong\mathcal O_{\Omega'}(\ell p+1)$ gives $pd_0\mid(\ell p+1)$, impossible. If $J_{2\ell}=\Omega'$, then splitting $\mathcal P$ at $d+2\ell n$ gives $0\to\mathcal O_{\Omega'}(\ell p)\to E_{d+2\ell n}|_{\Omega'}\to\mathcal O_{\Omega'}\to 0$, so taking $\Lambda^2$ gives $pd_0\mid(\ell p+b')$ ($0\le b'\le 2(p-1)$); divisibility by $p$ forces $\ell p+b'=\varepsilon p$ with $\varepsilon\in\{\ell,\ell+1\}$, so $d_0\mid\varepsilon$, contradicting $d_0\nmid\varepsilon(\ell p+1)$.
+
+If $\emptyset\ne J_{2\ell}\subsetneq\Omega'$, then $J_{2\ell}=V(\tau)$ is purely of codimension $1$ with $\sum_i m_i\deg(\overline J_{2\ell,i})\equiv\ell p+1\pmod{D_n}$ ($m_i\ge 1$). At every $u\in J_{2\ell}$, $X(u)^{p-1}D'^{d+2\ell n}_{\kappa(u)}=t^{p-1}P_u^{d+2\ell n}$ is killed by $m_y$, so the degree-$(p-1)$ matrix $m_y\circ X(u)^{p-1}|_{D'^{d+2\ell n}}$ vanishes on $J_{2\ell}$. It cannot vanish identically on $\Omega'\setminus J_{2\ell}$: otherwise at every $u\in\Omega'\setminus J_{2\ell}$ (where $\beta_{d+2\ell n}(u)=1$), decomposing $D'_{\kappa(u)}|_{A_u}=P_u\oplus C_u$ gives $t^{p-1}P_u^{d+2\ell n}=t^{p-1}\mathcal L_{2\ell,u}=\operatorname{im}(d_{2\ell-1,u})\subseteq\operatorname{im}(m_y)$ and $t^{p-1}C_u^{d+2\ell n}\subseteq\ker(m_y|_{C_u})=\operatorname{im}(m_y|_{C_u})\subseteq\operatorname{im}(m_y)$, so $X(u)^{p-1}D'^{d+2\ell n}\subseteq\operatorname{im}(m_y)$ on $\Omega'\setminus J_{2\ell}$ and hence by Zariski closure on $J_{2\ell}$, contradicting that $t^{p-1}\mathcal Q_{2\ell,u}\subseteq X(u)^{p-1}D'^{d+2\ell n}$ represents a nonzero cohomology class at $u\in J_{2\ell}$. Thus every irreducible component $\overline J_{2\ell,i}$ divides a nonzero entry of $m_y\circ X(u)^{p-1}|_{D'^{d+2\ell n}}$, giving $1\le\deg(\overline J_{2\ell,i})\le p-1$ and $p\nmid\deg(\overline J_{2\ell,i})$. On the dense open locus $U_{\mathrm{rk}}\cap\Omega'$ where $X(u)^{p-1}|_{D'^{d+2\ell n}}$ has maximal rank~$2$, factoring out the greatest common divisor of its $2\times 2$ minors gives $\det(E_{d+2\ell n}|_{U_{\mathrm{rk}}\cap\Omega'})\cong\mathcal O_{U_{\mathrm{rk}}\cap\Omega'}(-b')$ for a single global Pl\"ucker degree $b'\in[0,2(p-1)]$ independent of the component~$i$. Since $J_{2\ell}\subseteq U_{\mathrm{rk}}\cap\Omega'$, on each $J_{2\ell,i}=\overline J_{2\ell,i}\cap\Omega'$ splitting $\mathcal P|_{J_{2\ell,i}}$ yields $0\to\mathcal O_{J_{2\ell,i}}(\ell p)\to E_{d+2\ell n}|_{J_{2\ell,i}}\to\mathcal O_{J_{2\ell,i}}\to 0$, so $\mathcal O_{J_{2\ell,i}}(\ell p+b')\cong\mathcal O_{J_{2\ell,i}}$. Pushing forward $c_1(\mathcal O_{J_{2\ell,i}}(\ell p+b'))\cap[J_{2\ell,i}]=0$ to $\mathrm{CH}^2(\Omega')$ gives $pd_0\mid(\ell p+b')\deg(\overline J_{2\ell,i})$. Since $p\nmid\deg(\overline J_{2\ell,i})$, $p\mid(\ell p+b')$, forcing $\ell p+b'=\varepsilon p$ ($\varepsilon\in\{\ell,\ell+1\}$) and hence $d_0\mid\varepsilon\deg(\overline J_{2\ell,i})$ for every $i$. Summing with multiplicities $m_i$ yields $d_0\mid\varepsilon(\ell p+1)$, contradicting our hypothesis.
+\end{itemize}
+Therefore $a=0$, which forces $J_{2\ell}=\emptyset$ (any $u\in J_{2\ell}$ has $t^{p-1}\mathcal Q_{2\ell,u}\subseteq\ker(d_{2\ell,u})\setminus\operatorname{im}(d_{2\ell-1,u})$, giving $a\ge 1$), so $\beta_{d+2\ell n}\equiv 1$ on $\Omega_0$ and $\mathcal P^{d+2\ell n}/t\mathcal P^{d+2\ell n}\cong(t^{p-1}\mathcal L_{2\ell})(p-1)\cong\mathcal O_{\Omega_0}(\ell p+p-1)$.
+
+\smallskip\noindent\emph{Inductive step from $k=2\ell$ to $k+1=2\ell+1$ ($1\le\ell\le L$).}
+Now $\ker(d_{2\ell})=\operatorname{im}(d_{2\ell-1})=t^{p-1}\mathcal P^{d+2\ell n}$ and $\mathcal P^{d+2\ell n}/t\mathcal P^{d+2\ell n}\cong\mathcal O_{\Omega_0}(\ell p+p-1)$, so $\operatorname{im}(d_{2\ell})=t\mathcal L_{2\ell+1}$ for a rank-$1$ $\mathcal A$-direct summand $\mathcal L_{2\ell+1}\subseteq\mathcal P^{d+(2\ell+1)n}$ with $\mathcal L_{2\ell+1}/t\mathcal L_{2\ell+1}\cong\mathcal O_{\Omega_0}((\ell+1)p)$ and $t^{p-1}\mathcal L_{2\ell+1}\cong\mathcal O_{\Omega_0}(\ell p+1)$. Put $a:=\dim_K H^{d+(2\ell+1)n}(D'_K,m_y)\in\{0,1,2\}$, $V'=\ker_E(H^{d+(2\ell+1)n}(D'_K,m_y))$, $\Omega'$, and obtain $\Psi_{2\ell+1}:\mathcal O_{\Omega'}^{\oplus a}\to\mathcal O_{\Omega'}((\ell+1)p)$ with $\operatorname{rank}(\Psi_{2\ell+1}(u))=1+a-\beta_{d+(2\ell+1)n}(u)$.
+\begin{itemize}[leftmargin=1.5em]
+\item If $a=2$, then $c_2(t^{p-1}\mathcal Q_{2\ell+1})=0$ gives $(\ell+1)^2p^2H^2=0$ in $\mathrm{CH}^2(\Omega')$, so $d_0\mid(\ell+1)^2p$, a contradiction.
+\item If $a=1$, let $\sigma=\Psi_{2\ell+1}\in H^0(\Omega',\mathcal O_{\Omega'}((\ell+1)p))$ with zero locus $J_{2\ell+1}=\{u\in\Omega':\beta_{d+(2\ell+1)n}(u)=2\}$. If $J_{2\ell+1}=\emptyset$, then $pd_0\mid(\ell+1)p$ gives $d_0\mid(\ell+1)$, a contradiction. If $J_{2\ell+1}=\Omega'$, then $0\to\mathcal O(\ell p+1)\to E_{d+(2\ell+1)n}\to\mathcal O\to 0$ gives $pd_0\mid(\ell p+1+b')$ ($0\le b'\le 2(p-1)$); because $\ell p<\ell p+1\le\ell p+1+b'\le(\ell+2)p-1<(\ell+2)p$, divisibility by $p$ forces $\ell p+1+b'=(\ell+1)p$, giving $d_0\mid(\ell+1)$, a contradiction. If $\emptyset\ne J_{2\ell+1}\subsetneq\Omega'$, then the exact same Zariski-closure argument (using $t^{p-1}\mathcal L_{2\ell+1}=d_{2\ell}(t^{p-2}\mathcal P^{d+2\ell n})\subseteq\operatorname{im}(m_y)$ since $p\ge 3$) gives $1\le\deg(\overline J_{2\ell+1,i})\le p-1$ ($p\nmid\deg(\overline J_{2\ell+1,i})$) for every component, and (with $b'\in[0,2(p-1)]$ the single global Pl\"ucker degree of $\det(E_{d+(2\ell+1)n})$ on $U_{\mathrm{rk}}\cap\Omega'$, uniform across components~$i$) $pd_0\mid(\ell p+1+b')\deg(\overline J_{2\ell+1,i})$ forces $\ell p+1+b'=(\ell+1)p$, whence $d_0\mid(\ell+1)\deg(\overline J_{2\ell+1,i})$. Summing over components ($\sum_i m_i\deg(\overline J_{2\ell+1,i})\equiv(\ell+1)p\pmod{D_n}$) yields $d_0\mid(\ell+1)^2p$, a contradiction.
+\end{itemize}
+Hence $a=0$, $J_{2\ell+1}=\emptyset$, $\beta_{d+(2\ell+1)n}\equiv 1$ on $\Omega_0$, and $\mathcal P^{d+(2\ell+1)n}/t\mathcal P^{d+(2\ell+1)n}\cong\mathcal O_{\Omega_0}((\ell+1)p)$, completing the induction.
+
+Applying the same induction to the reversed dual complex (\cite[Remark~4.2]{Goel26BoundedNorms}) yields $H^{D-jn}=0$ and $\beta_{D-jn}\equiv 1$ on $\Omega_0$ for all $1\le j\le 2L+1$. Now suppose $D-d=mn$ with $m\le 4L+3$ ($m\ge 1$ by \cite[Proposition~6.4(a)]{Goel26BoundedNorms}). For every interior integer $1\le j\le m-1$, either $j\le 2L+1$ (so $H^{d+jn}=0$) or $m-j\le(4L+3)-(2L+2)=2L+1$ (so $H^{d+jn}=H^{D-(m-j)n}=0$). Hence $H^*(D'_K,m_y)$ is supported exclusively in the two degrees $d$ and $d+mn$ with $a_1=a_{\mathrm{top}}=1$. By \cite[Proposition~6.4(b) and Theorem~9.1(c)]{Goel26BoundedNorms}, $m$ must be odd and $d_0\mid(m+1)/2\le 2L+2$, contradicting $d_0>2L+2$. Thus $D-d\ge(4L+4)n$.
+
+\paragraph{Part (b).}
+Assume every $U$-connected segment of $M$ has length $\le 4L+4$ and $r\ge 8$. For any irreducible component $Z\subseteq\mathcal Z$ of codimension $c<r$, since $\mathcal Z=\bigcup_\alpha\mathcal Z(D_\alpha)$ there is a $U$-connected segment $D_\alpha$ of $M$ for which $Z$ is an irreducible component of $\mathcal Z(D_\alpha)$ of codimension $c<r$. Applying Part~(a) to $D'=D_\alpha$ forces $D-d\ge(4L+4)n$ inside $D_\alpha$, contradicting $D-d\le(4L+3)n$ on a segment of length $\le 4L+4$. Hence $\operatorname{codim}_U\mathcal Z\ge r$. On the other hand, since $M\ne 0$ and $U^{4L+4}\cdot M=0$, no $(4L+4)$-dimensional subspace of $U$ can act freely on $M$, so $\operatorname{codim}_U\mathcal Z\le 4L+3$, yielding $r\le 4L+3$ (in particular $r\le 7$ when $L=1$). Finally, if $r\ge\max(8,h-3)$, then $\operatorname{codim}_U\mathcal Z\ge r\ge h-3$, and \cite[Theorem~3.1]{Goel26BoundedNorms} gives $\dim_k M\ge 2^h$.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{Car}
+G.~Carlsson,
+\emph{Free $(\mathbb Z/2)^k$-actions and a problem in commutative algebra},
+in \emph{Transformation Groups, Pozna\'n 1985},
+Lecture Notes in Math.~1217, Springer, Berlin, 1986, pp.~79--83.
+
+\bibitem{Fulton}
+W.~Fulton,
+\emph{Intersection Theory}, 2nd~ed., Springer, Berlin, 1998.
+
+\bibitem{Goel26ABI}
+D.~Goel,
+\emph{The Avramov--Buchweitz--Iyengar (2007) Rank Conjecture Holds in Characteristic 2, Even over Singular Local Rings}, 2026,
+\href{https://doi.org/10.5281/zenodo.25771706}{doi:10.5281/zenodo.25771706}
+
+\bibitem{Goel26OddP}
+D.~Goel,
+\emph{Carlsson's Rank Conjecture Holds at Odd Primes Under Transgression, Cohomology Generation, or Cyclic Norm Criteria}, 2026,
+\href{https://doi.org/10.5281/zenodo.25778054}{doi:10.5281/zenodo.25778054}
+
+\bibitem{Goel26BoundedNorms}
+D.~Goel,
+\emph{Higher-Codimension Chow Obstructions Settle Arbitrary-Block Cases of Carlsson's (1986) Rank Conjecture}, 2026,
+\href{https://doi.org/10.5281/zenodo.25821280}{doi:10.5281/zenodo.25821280}
+
+\bibitem{Hal}
+S.~Halperin,
+\emph{Rational homotopy and torus actions},
+in \emph{Aspects of Topology}, London Math.\ Soc.\ Lecture Note Ser.~93,
+Cambridge Univ.\ Press, Cambridge, 1985, pp.~293--306.
+
+\bibitem{IW}
+S.~B.~Iyengar and M.~E.~Walker,
+\emph{Examples of finite free complexes of small rank and small homology},
+Acta Math.\ \textbf{221} (2018), 143--158.
+
+\bibitem{PW4}
+Q.~Peng and P.~Wu,
+\emph{The mod-$p$ toral rank conjecture and Carlsson's conjecture in rank four},
+version~3.1.0, 13~December~2026,
+\href{https://doi.org/10.5281/zenodo.25141815}{doi:10.5281/zenodo.25141815}
+
+\bibitem{PW5}
+Q.~Peng and P.~Wu,
+\emph{The mod-$p$ toral rank conjecture and Carlsson's conjecture in rank five with Poincar\'e duality},
+version~6.1.0, 14~December~2026.
+
+\bibitem{RS}
+H.~R\"uping and M.~Stephan,
+\emph{Multiplicativity and nonrealizable equivariant chain complexes},
+Algebr.\ Geom.\ Topol.\ \textbf{22} (2022), 2059--2097.
+
+\bibitem{Chow}
+The Stacks Project Authors,
+\emph{Chow Homology and Chern Classes},
+Stacks Project, Tag~02RX.
+
+\bibitem{VB}
+K.~VandeBogert,
+\emph{Carlsson's conjecture and the generalized total rank conjecture in characteristic~$2$},
+arXiv:2607.22844v3 (2026).
+
+\end{thebibliography}
+
+\end{document}
