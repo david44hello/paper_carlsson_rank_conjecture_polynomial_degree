@@ -1,0 +1,39 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "ChernPoly.nilp_modp_ideal_and_length",
+    "ChernPoly.fqxy_chern_obstruction",
+    "ChernPoly.fqxy_chern_constant_twist",
+    "ChernPoly.delta_zero_pointwise_rank_le",
+    "ChernPoly.two_deg_sharp_divisibility",
+    "ChernPoly.width4_alln_chern_core",
+    "ChernPoly.three_deg_pointwise_impossible",
+    "ChernPoly.width5_arbb_threshold_arithmetic",
+    "ChernPoly.sparse_four_interior_gap_impossible",
+    "ChernPoly.four_term_euler_symmetry",
+    "ChernPoly.four_term_twist_prime_dvd",
+    "ChernPoly.jump_phi_pointwise_rank",
+    "ChernPoly.strict_en_picard_contradiction",
+    "ChernPoly.porteous_det_exact_rat",
+    "ChernPoly.porteous_det_complete",
+    "ChernPoly.porteous_scaled_det",
+    "ChernPoly.porteous_sum_obstruction",
+    "ChernPoly.j0_chern_negbinom_identity",
+    "ChernPoly.j0_chern_bounds",
+    "ChernPoly.hier_elim_general_cases",
+    "ChernPoly.hier_elim_linear_m1",
+    "ChernPoly.hier_compare_B6_p11",
+    "ChernPoly.twoblock_even_step_elim",
+    "ChernPoly.twoblock_odd_step_elim",
+    "ChernPoly.twoblock_both_ends_width",
+    "ChernPoly.twoblock_width_8n_L1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
